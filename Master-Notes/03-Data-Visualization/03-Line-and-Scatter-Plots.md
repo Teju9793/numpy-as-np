@@ -1,7 +1,5 @@
 # 03 — Line Plots and Scatter Plots
 
-> **Goal:** Use line plots to show trends and scatter plots to inspect relationships between two numerical variables.
-
 ## 1. Line plot — show change across an ordered axis
 
 A line plot connects data points in sequence. It is useful when x-values have a meaningful order, especially time.
@@ -21,11 +19,7 @@ ax.grid(True)
 plt.show()
 ```
 
-**Visual output preview — example 1**
-
-![Code-matched output preview](./outputs/ch03-monthly-sales.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch03-ex01.png)
 
 The line helps the viewer see direction and changes over time.
 
@@ -45,11 +39,7 @@ ax.legend()
 plt.show()
 ```
 
-**Visual output preview — example 2**
-
-![Code-matched output preview](./outputs/ch03-city-comparison.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch03-ex02.png)
 
 Use distinct labels and a restrained set of visual styles. Too many lines can make the chart unreadable.
 
@@ -69,11 +59,7 @@ ax.set_title("Study Hours vs Marks")
 plt.show()
 ```
 
-**Visual output preview — example 3**
-
-![Code-matched output preview](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Each point represents an observation. Look for direction, clusters, unusual points and curved patterns.
+![Output](./outputs/ch03-ex03.png)
 
 Each dot represents one student. The overall pattern may suggest a positive relationship, but it does not prove that study hours alone caused the marks.
 
@@ -104,11 +90,7 @@ ax.set_ylabel("Marks")
 plt.show()
 ```
 
-**Visual output preview — example 4**
-
-![Code-matched output preview](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Each point represents an observation. Look for direction, clusters, unusual points and curved patterns.
+![Output](./outputs/ch03-ex04.png)
 
 Marker size or color can represent another variable. If color represents a numerical value, add a colorbar and label it. If it represents categories, explain the category mapping.
 
@@ -128,11 +110,7 @@ sns.regplot(data=data, x="Hours", y="Marks")
 plt.show()
 ```
 
-**Visual output preview — example 5**
-
-![Code-matched output preview](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Each point represents an observation. Look for direction, clusters, unusual points and curved patterns.
+![Output](./outputs/ch03-ex05.png)
 
 The line summarizes a linear trend. It is not proof of causation and may not be appropriate if the relationship is nonlinear or assumptions are violated.
 
@@ -154,13 +132,3 @@ Do not connect unrelated categories with a line because that implies an order or
 - Assuming a visible association proves causation.
 - Hiding overlapping points in dense scatter plots; use transparency or sampling.
 - Forgetting to label size/color encodings.
-
-## 9. Practice
-
-1. Plot monthly revenue as a line chart.
-2. Plot study hours against exam marks as a scatter plot.
-3. Add a second city's line to compare trends.
-4. Identify positive, negative and nonlinear patterns using sample data.
-5. Add a third variable through point color and explain its meaning.
-
-**Checkpoint:** Ask whether the x-axis is an ordered sequence or a separate numerical variable before choosing line versus scatter.

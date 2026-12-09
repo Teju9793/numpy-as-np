@@ -1,7 +1,5 @@
 # 02 — Creating NumPy Arrays
 
-> **Goal:** Choose the correct array-creation function, understand its parameters, and predict the values and shape it produces.
-
 ## 1. Why are there different creation functions?
 
 Sometimes you already have data and want to convert it into an array. At other times, you need a sequence, a matrix filled with zeros, or random values for an experiment. NumPy provides separate functions because each task has a different meaning.
@@ -28,8 +26,16 @@ c = np.array([1, 2, 3], dtype=float)
 
 print(a)  # [10 20 30]
 print(b)  # [[1 2]
-          #  [3 4]]
 print(c)  # [1. 2. 3.]
+```
+
+**Output:**
+
+```text
+[10 20 30]
+[[1 2]
+ [3 4]]
+[1. 2. 3.]
 ```
 
 Use nested lists with consistent lengths to create a regular multidimensional array. Ragged nested sequences are not a normal rectangular numeric matrix; current NumPy versions generally require explicitly requesting `dtype=object` for such data.
@@ -44,13 +50,18 @@ Syntax: `np.arange(start, stop, step, dtype=None)`
 
 ```python
 print(np.arange(5))
-# [0 1 2 3 4]
 
 print(np.arange(2, 10, 2))
-# [2 4 6 8]
 
 print(np.arange(10, 1, -2))
-# [10  8  6  4  2]
+```
+
+**Output:**
+
+```text
+[0 1 2 3 4]
+[2 4 6 8]
+[10  8  6  4  2]
 ```
 
 **Important:** the stop value is not included. A useful mental model is “start here, keep adding step, stop before reaching the boundary.”
@@ -69,7 +80,12 @@ Syntax: `np.linspace(start, stop, num=50, endpoint=True)`
 ```python
 x = np.linspace(0, 10, 5)
 print(x)
-# [ 0.   2.5  5.   7.5 10. ]
+```
+
+**Output:**
+
+```text
+[ 0.   2.5  5.   7.5 10. ]
 ```
 
 Step-by-step:
@@ -97,8 +113,13 @@ Creates an array filled with zeros.
 
 ```python
 print(np.zeros((2, 3)))
-# [[0. 0. 0.]
-#  [0. 0. 0.]]
+```
+
+**Output:**
+
+```text
+[[0. 0. 0.]
+ [0. 0. 0.]]
 ```
 
 ### `np.ones(shape)`
@@ -107,8 +128,13 @@ Creates an array filled with ones.
 
 ```python
 print(np.ones((2, 2), dtype=int))
-# [[1 1]
-#  [1 1]]
+```
+
+**Output:**
+
+```text
+[[1 1]
+ [1 1]]
 ```
 
 ### `np.full(shape, fill_value)`
@@ -117,8 +143,13 @@ Creates an array filled with your chosen value.
 
 ```python
 print(np.full((2, 3), 7))
-# [[7 7 7]
-#  [7 7 7]]
+```
+
+**Output:**
+
+```text
+[[7 7 7]
+ [7 7 7]]
 ```
 
 The shape is a tuple. `(2, 3)` means two rows and three columns. The default dtype for `zeros` and `ones` is floating point unless you specify another type.
@@ -128,6 +159,13 @@ The shape is a tuple. `(2, 3)` means two rows and three columns. The default dty
 ```python
 a = np.empty((2, 2))
 print(a)
+```
+
+**Output:**
+
+```text
+[[5.e-324 5.e-324]
+ [5.e-324 5.e-324]]
 ```
 
 The displayed values are **not predictable**. `empty` reserves memory but does not fill it with zeros. It can be useful when you will immediately overwrite every element and want to avoid initialization work.
@@ -142,9 +180,14 @@ Creates a 2-D array with ones on the main diagonal and zeros elsewhere.
 
 ```python
 print(np.eye(3))
-# [[1. 0. 0.]
-#  [0. 1. 0.]
-#  [0. 0. 1.]]
+```
+
+**Output:**
+
+```text
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
 ```
 
 ### `np.diag(values)`
@@ -153,9 +196,14 @@ When given a 1-D sequence, places its values on a diagonal:
 
 ```python
 print(np.diag([4, 5, 6]))
-# [[4 0 0]
-#  [0 5 0]
-#  [0 0 6]]
+```
+
+**Output:**
+
+```text
+[[4 0 0]
+ [0 5 0]
+ [0 0 6]]
 ```
 
 When given a 2-D array, `np.diag` extracts its main diagonal:
@@ -163,6 +211,12 @@ When given a 2-D array, `np.diag` extracts its main diagonal:
 ```python
 m = np.array([[1, 2], [3, 4]])
 print(np.diag(m))  # [1 4]
+```
+
+**Output:**
+
+```text
+[1 4]
 ```
 
 ## 9. Random arrays
@@ -175,6 +229,15 @@ rng = np.random.default_rng(seed=42)
 print(rng.integers(1, 7, size=5))
 print(rng.random((2, 3)))
 print(rng.normal(loc=0, scale=1, size=4))
+```
+
+**Output:**
+
+```text
+[1 5 4 3 3]
+[[0.69736803 0.09417735 0.97562235]
+ [0.7611397  0.78606431 0.12811363]]
+[-0.85304393  0.87939797  0.77779194  0.0660307 ]
 ```
 
 - `default_rng(seed)`: creates a random-number generator. A fixed seed makes results reproducible.
@@ -196,14 +259,19 @@ m = np.array([[1, 2, 3],
               [7, 8, 9]])
 
 print(np.tril(m))
-# [[1 0 0]
-#  [4 5 0]
-#  [7 8 9]]
 
 print(np.triu(m))
-# [[1 2 3]
-#  [0 5 6]
-#  [0 0 9]]
+```
+
+**Output:**
+
+```text
+[[1 0 0]
+ [4 5 0]
+ [7 8 9]]
+[[1 2 3]
+ [0 5 6]
+ [0 0 9]]
 ```
 
 ## 11. Quick function chooser
@@ -227,13 +295,3 @@ print(np.triu(m))
 - Expecting `empty` to contain zeros.
 - Forgetting that the upper boundary of `arange` and `rng.integers` is excluded.
 - Using random values without a seed when you need repeatable experiments.
-
-## 13. Practice
-
-1. Create even numbers from 2 to 20 using `arange`.
-2. Create exactly 6 values from -1 to 1 using `linspace`.
-3. Create a 3-by-4 array filled with 9.
-4. Create a 4-by-4 identity matrix.
-5. Generate 10 reproducible integers from 1 through 100 using `default_rng`.
-
-**Checkpoint:** You should be able to explain the difference between a step size and a sample count before moving on.

@@ -1,7 +1,5 @@
 # 09 — Statistical Operations in NumPy
 
-> **Goal:** Calculate common summary statistics, understand axis-based statistics and avoid misleading results caused by missing values.
-
 ## 1. Why statistics?
 
 A dataset may contain thousands of numbers. Summary statistics help describe its center, spread and range.
@@ -18,6 +16,15 @@ print(np.sum(marks))   # 400
 print(np.min(marks))   # 60
 print(np.max(marks))   # 100
 print(np.mean(marks))  # 80.0
+```
+
+**Output:**
+
+```text
+400
+60
+100
+80.0
 ```
 
 Mean is calculated as:
@@ -39,6 +46,12 @@ x = np.array([10, 90, 20, 30, 100])
 print(np.median(x))  # 30.0
 ```
 
+**Output:**
+
+```text
+30.0
+```
+
 Sorted values: 10, 20, 30, 90, 100. The middle is 30.
 
 Median is less affected by an extreme outlier than the mean.
@@ -52,6 +65,14 @@ scores = np.array([10, 20, 30, 40, 50, 60, 70])
 print(np.percentile(scores, 25))  # 25.0
 print(np.percentile(scores, 50))  # 40.0
 print(np.percentile(scores, 75))  # 55.0
+```
+
+**Output:**
+
+```text
+25.0
+40.0
+55.0
 ```
 
 The exact percentile calculation uses an interpolation method. For small samples, different statistical conventions can produce different values. NumPy's default method is linear.
@@ -74,10 +95,23 @@ print(np.var(x))  # 5.0
 print(np.std(x))  # about 2.236
 ```
 
+**Output:**
+
+```text
+5.0
+2.23606797749979
+```
+
 NumPy's default `ddof=0` calculates population variance. For the common sample variance estimator, use `ddof=1`:
 
 ```python
 print(np.var(x, ddof=1))
+```
+
+**Output:**
+
+```text
+6.666666666666667
 ```
 
 Choose population or sample statistics based on what your data represents; do not change `ddof` randomly.
@@ -88,10 +122,15 @@ Choose population or sample statistics based on what your data represents; do no
 scores = np.array([[70, 80, 90],
                    [60, 75, 85]])
 
-print(scores.mean(axis=0))
-# [65.  77.5 87.5]  mean per column
-print(scores.mean(axis=1))
-# [80.         73.33333333]  mean per row
+print(scores.mean(axis=0))   # one mean per column (subject)
+print(scores.mean(axis=1))   # one mean per row (student)
+```
+
+**Output:**
+
+```text
+[65.  77.5 87.5]
+[80.         73.33333333]
 ```
 
 If rows represent students and columns represent subjects:
@@ -106,6 +145,13 @@ print(np.mean(x))     # nan
 print(np.nanmean(x))  # 23.333333333333332
 ```
 
+**Output:**
+
+```text
+nan
+23.333333333333332
+```
+
 Functions with the `nan` prefix generally ignore NaN values for the calculation. They do not fix or remove the missing data from the original array.
 
 ## 8. Cumulative statistics
@@ -114,6 +160,13 @@ Functions with the `nan` prefix generally ignore NaN values for the calculation.
 x = np.array([2, 4, 6, 8])
 print(np.cumsum(x))  # [ 2  6 12 20]
 print(np.cumprod(x)) # [  2   8  48 384]
+```
+
+**Output:**
+
+```text
+[ 2  6 12 20]
+[  2   8  48 384]
 ```
 
 Cumulative sum keeps a running total: 2, then 2+4, then 2+4+6, and finally 2+4+6+8.
@@ -126,6 +179,13 @@ Correlation describes how two variables move together. `np.corrcoef` returns a c
 hours = np.array([1, 2, 3, 4, 5])
 scores = np.array([40, 50, 60, 70, 80])
 print(np.corrcoef(hours, scores))
+```
+
+**Output:**
+
+```text
+[[1. 1.]
+ [1. 1.]]
 ```
 
 The off-diagonal entries show the correlation between the two variables. Correlation ranges from -1 to +1:
@@ -143,9 +203,3 @@ The off-diagonal entries show the correlation between the two variables. Correla
 - Allowing NaN to make an ordinary mean return NaN.
 - Misreading axis 0 and axis 1.
 - Assuming correlation proves one variable causes another.
-
-## 11. Practice
-
-For `[2, 4, 4, 6, 9]`, calculate mean, median, minimum, maximum, variance and standard deviation. Then compare the mean and median after adding 1000 as an extra value.
-
-**Checkpoint:** Be able to explain what each statistic tells you, not just remember its function name.

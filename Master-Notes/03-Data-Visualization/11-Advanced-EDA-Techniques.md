@@ -1,7 +1,5 @@
 # 11 — Advanced EDA Techniques
 
-> **Goal:** Go beyond basic plots to inspect outliers, category relationships, missingness and time patterns.
-
 ## 1. Why advanced EDA?
 
 Basic charts show the first patterns. Advanced EDA helps investigate why patterns appear, whether they are stable and whether data quality is affecting conclusions.
@@ -22,6 +20,39 @@ Lower=Q1-1.5\times IQR
 Upper=Q3+1.5\times IQR
 ]
 
+First, a small student dataset that the examples in this chapter reuse (two extreme marks and some missing ages are added on purpose):
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Sample student dataset used in this chapter
+rng = np.random.default_rng(7)
+n = 80
+df = pd.DataFrame({
+    "Department": rng.choice(["CSE", "ECE", "ME"], n),
+    "Marks": rng.normal(65, 12, n).round(0).clip(0, 100),
+})
+df.loc[[5, 41], "Marks"] = [8, 99]                       # two extreme values to detect
+df["Result"] = np.where(df["Marks"] >= 50, "Pass", "Fail")
+df["Age"] = rng.choice([18, 19, 20, 21], n).astype(float)
+df.loc[rng.choice(n, 8, replace=False), "Age"] = np.nan  # some missing ages
+df.head()
+```
+
+**Output:**
+
+```text
+  Department  Marks Result   Age
+0         ME   64.0   Pass  21.0
+1        ECE   66.0   Pass  18.0
+2         ME   66.0   Pass  21.0
+3         ME   50.0   Pass  20.0
+4        ECE   66.0   Pass  19.0
+```
+
 ```python
 Q1 = df["Marks"].quantile(0.25)
 Q3 = df["Marks"].quantile(0.75)
@@ -33,6 +64,17 @@ upper = Q3 + 1.5 * IQR
 possible_outliers = df[
     (df["Marks"] < lower) | (df["Marks"] > upper)
 ]
+print(f"Lower fence = {lower:.1f}, upper fence = {upper:.1f}")
+possible_outliers
+```
+
+**Output:**
+
+```text
+Lower fence = 36.6, upper fence = 93.6
+   Department  Marks Result   Age
+5          ME    8.0   Fail  21.0
+41        CSE   99.0   Pass  20.0
 ```
 
 This identifies possible outliers, not guaranteed errors. Use domain knowledge to investigate them.
@@ -40,18 +82,11 @@ This identifies possible outliers, not guaranteed errors. Use domain knowledge t
 ## 3. Compare distributions by category
 
 ```python
-import seaborn as sns
-import matplotlib.pyplot as plt
-
 sns.boxenplot(data=df, x="Department", y="Marks")
 plt.show()
 ```
 
-**Visual output preview**
-
-![box plot](./outputs/box-plot.svg)
-
-**What to notice:** Compare the median and spread. Distant points can be possible outliers and should be investigated.
+![Output](./outputs/ch11-ex01.png)
 
 A boxen plot can display more distribution detail for larger datasets. A box plot or violin plot may be easier for smaller samples.
 
@@ -63,11 +98,7 @@ sns.heatmap(table, annot=True, fmt="d", cmap="Blues")
 plt.show()
 ```
 
-**Visual output preview**
-
-![heatmap](./outputs/heatmap.svg)
-
-**What to notice:** Compare cell colours and annotations to find stronger and weaker relationships or category combinations.
+![Output](./outputs/ch11-ex02.png)
 
 This displays counts for each department-result combination. Normalize counts when groups have very different sizes.
 
@@ -80,11 +111,7 @@ plt.title("Missingness Pattern")
 plt.show()
 ```
 
-**Visual output preview**
-
-![heatmap](./outputs/heatmap.svg)
-
-**What to notice:** Compare cell colours and annotations to find stronger and weaker relationships or category combinations.
+![Output](./outputs/ch11-ex03.png)
 
 Rows and columns reveal where values are missing. A pattern may suggest that missingness is related to a collection process or subgroup. A heatmap alone cannot establish the reason.
 
@@ -98,6 +125,13 @@ For time-based data:
 5. Examine trend, seasonality and unusual periods.
 
 ```python
+# Daily sales for 45 days (rows shuffled on purpose, dates stored as text)
+rng = np.random.default_rng(1)
+df = pd.DataFrame({
+    "Date": pd.date_range("2026-01-01", periods=45).astype(str),
+    "Sales": (100 + 2 * np.arange(45) + rng.normal(0, 12, 45)).round(0),
+}).sample(frac=1, random_state=1)
+
 df["Date"] = pd.to_datetime(df["Date"])
 df = df.sort_values("Date")
 
@@ -108,19 +142,24 @@ ax.set_ylabel("Sales")
 plt.show()
 ```
 
-**Visual output preview**
-
-![line plot](./outputs/line-plot.svg)
-
-**What to notice:** Follow the line across the x-axis to understand the trend, peaks and changes over time.
+![Output](./outputs/ch11-ex04.png)
 
 ## 7. Rolling averages
 
 A rolling average smooths short-term variation:
 
 ```python
-df["Rolling_7"] = df["Sales"].rolling(window=7, min_periods=1).mean()
+df["Rolling_7"] = df["Sales"].rolling(window=7, min_periods=1).mean()   # 7-day moving average
+
+fig, ax = plt.subplots()
+ax.plot(df["Date"], df["Sales"], alpha=0.4, label="Daily sales")
+ax.plot(df["Date"], df["Rolling_7"], linewidth=2, label="7-day average")
+ax.legend()
+plt.xticks(rotation=30)
+plt.show()
 ```
+
+![Output](./outputs/ch11-ex05.png)
 
 A rolling window of 7 uses the current observation and up to six preceding observations. For daily data, this can represent a 7-observation moving average; check whether missing dates affect the interpretation.
 
@@ -129,15 +168,15 @@ A rolling window of 7 uses the current observation and up to six preceding obser
 A scatter plot with a smooth trend can reveal nonlinear relationships. A correlation coefficient may be near zero even when a strong curved pattern exists.
 
 ```python
+# A curved relationship: a straight line would miss it
+x = np.linspace(0, 10, 80)
+df = pd.DataFrame({"Feature": x, "Target": 10 * np.sin(x / 1.5) + np.random.default_rng(3).normal(0, 2, 80)})
+
 sns.regplot(data=df, x="Feature", y="Target", lowess=True)
 plt.show()
 ```
 
-**Visual output preview**
-
-![scatter plot](./outputs/scatter-plot.svg)
-
-**What to notice:** Each point is an observation. Look for direction, clusters, unusual points or a curved relationship.
+![Output](./outputs/ch11-ex06.png)
 
 LOWESS is a locally weighted smoothing method. It is exploratory and should not be mistaken for a validated predictive model.
 
@@ -159,15 +198,3 @@ Check sample sizes for each segment. A large average difference based on only tw
 - Smoothing a time series without considering ordering and missing dates.
 - Interpreting missingness patterns as proof of a cause.
 - Overfitting a story to random visual patterns.
-
-## 11. Practice
-
-For a sales or student dataset:
-1. Identify possible outliers with IQR.
-2. Visualize missingness.
-3. Create a category crosstab heatmap.
-4. Plot a time series and rolling average if dates exist.
-5. Compare a metric across meaningful segments.
-6. Document which findings require further validation.
-
-**Checkpoint:** Advanced EDA should produce testable questions and better data understanding—not unsupported conclusions.

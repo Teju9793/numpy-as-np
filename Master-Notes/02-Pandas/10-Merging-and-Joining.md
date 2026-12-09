@@ -1,7 +1,5 @@
 # 10 — Merging, Joining and Concatenating DataFrames
 
-> **Goal:** Combine tables correctly and understand keys, join types and row multiplication.
-
 ## 1. Why combine DataFrames?
 
 Real datasets are often stored in separate tables. A student table may contain student IDs and names, while a marks table contains IDs and exam scores. You combine them using a shared key.
@@ -32,6 +30,14 @@ An inner merge keeps only keys found in both tables:
 pd.merge(students, marks, on="student_id", how="inner")
 ```
 
+**Output:**
+
+```text
+   student_id  name  score
+0           1  Asha     85
+1           2  Ravi     72
+```
+
 Only student IDs 1 and 2 appear because they exist in both tables.
 
 ## 4. Left join
@@ -40,6 +46,15 @@ A left merge keeps every row from the left table and adds matching right-table v
 
 ```python
 pd.merge(students, marks, on="student_id", how="left")
+```
+
+**Output:**
+
+```text
+   student_id  name  score
+0           1  Asha   85.0
+1           2  Ravi   72.0
+2           3  Maya    NaN
 ```
 
 Maya remains in the result, with a missing score because ID 3 was not found in the marks table.
@@ -54,13 +69,23 @@ Choose the join based on which records you must preserve.
 ## 6. Different key names
 
 ```python
+students_alt = students.rename(columns={"student_id": "id"})   # key has a different name here
+
 pd.merge(
-    students,
+    students_alt,
     marks,
     left_on="id",
     right_on="student_id",
     how="inner"
 )
+```
+
+**Output:**
+
+```text
+   id  name  student_id  score
+0   1  Asha           1     85
+1   2  Ravi           2     72
 ```
 
 Use `left_on` and `right_on` when the key columns have different names.
@@ -71,6 +96,14 @@ If each student should have exactly one row in each table, use `validate`:
 
 ```python
 pd.merge(students, marks, on="student_id", validate="one_to_one")
+```
+
+**Output:**
+
+```text
+   student_id  name  score
+0           1  Asha     85
+1           2  Ravi     72
 ```
 
 Other useful relationship checks include `one_to_many`, `many_to_one` and `many_to_many`. Validation can catch unexpected duplicate keys.
@@ -113,9 +146,3 @@ Use merge when records are related by a key. Use concat when you are combining s
 - Using inner join when unmatched records must be preserved.
 - Forgetting to inspect missing values created by unmatched keys.
 - Using concat when a key-based merge is required.
-
-## 12. Practice
-
-Create customer and order tables. Perform inner, left, right and outer merges. Count rows after each merge. Add a duplicate customer ID and observe how the result changes. Then concatenate two monthly transaction tables.
-
-**Checkpoint:** Before merging, identify the key, expected relationship and which unmatched records should remain.

@@ -1,7 +1,5 @@
 # 05 — Data Cleaning with Pandas
 
-> **Goal:** Detect and correct common data-quality problems without accidentally destroying useful information.
-
 ## 1. What is data cleaning?
 
 Real-world data may contain inconsistent spelling, extra spaces, duplicated records, incorrect values, wrong data types and missing entries. **Data cleaning** is the process of finding and handling these issues before analysis.
@@ -25,6 +23,17 @@ df = pd.DataFrame({
 
 ```python
 df["Name"] = df["Name"].str.strip()
+df
+```
+
+**Output:**
+
+```text
+   Name   Age Department  Marks
+0  Asha  19.0        CSE     85
+1  RAVI  20.0        cse     72
+2  Maya   NaN        ECE     91
+3  Maya   NaN        ECE     91
 ```
 
 - `strip()`: removes spaces at both ends.
@@ -38,6 +47,17 @@ This avoids treating "Asha" and " Asha " as different categories.
 ```python
 df["Name"] = df["Name"].str.title()
 df["Department"] = df["Department"].str.upper()
+df
+```
+
+**Output:**
+
+```text
+   Name   Age Department  Marks
+0  Asha  19.0        CSE     85
+1  Ravi  20.0        CSE     72
+2  Maya   NaN        ECE     91
+3  Maya   NaN        ECE     91
 ```
 
 Other common string methods include `lower()`, `upper()`, `capitalize()`, `replace()` and `contains()`. Use them through the Series string accessor `.str`.
@@ -60,10 +80,31 @@ df.duplicated()
 df.duplicated().sum()
 ```
 
+**Output:**
+
+```text
+0    False
+1    False
+2    False
+3     True
+dtype: bool
+np.int64(1)
+```
+
 To remove duplicate rows:
 
 ```python
 clean = df.drop_duplicates()
+clean
+```
+
+**Output:**
+
+```text
+   Name   Age Department  Marks
+0  Asha  19.0        CSE     85
+1  Ravi  20.0        CSE     72
+2  Maya   NaN        ECE     91
 ```
 
 By default, Pandas considers all columns when checking duplicates and keeps the first occurrence. You can use `subset=["Name", "Department"]` to check selected columns and `keep="last"` to keep the last occurrence.
@@ -73,10 +114,17 @@ Before dropping duplicates, decide what makes a record genuinely duplicate. Two 
 ## 7. Rename columns
 
 ```python
-df = df.rename(columns={
+renamed = df.rename(columns={
     "Name": "student_name",
     "Marks": "score"
 })
+renamed.columns
+```
+
+**Output:**
+
+```text
+Index(['student_name', 'Age', 'Department', 'score'], dtype='str')
 ```
 
 Clear and consistent column names make code easier to read. You can also standardize all names using string operations on `df.columns`.
@@ -84,8 +132,18 @@ Clear and consistent column names make code easier to read. You can also standar
 ## 8. Remove irrelevant columns or rows
 
 ```python
-df = df.drop(columns=["Age"])
-df = df.drop(index=[0])
+trimmed = df.drop(columns=["Age"])   # remove a column
+trimmed = trimmed.drop(index=[0])    # remove a row by its index label
+trimmed
+```
+
+**Output:**
+
+```text
+   Name Department  Marks
+1  Ravi        CSE     72
+2  Maya        ECE     91
+3  Maya        ECE     91
 ```
 
 `drop` returns a new object by default. Assign the result if you want to keep the change.
@@ -97,6 +155,14 @@ Suppose marks must be between 0 and 100:
 ```python
 invalid = df[~df["Marks"].between(0, 100)]
 print(invalid)
+```
+
+**Output:**
+
+```text
+Empty DataFrame
+Columns: [Name, Age, Department, Marks]
+Index: []
 ```
 
 Do not automatically replace invalid values. Find the source of the problem, then decide whether to correct, mark as missing or remove the record.
@@ -118,9 +184,3 @@ This is a small example. For larger projects, document each cleaning decision an
 - Deleting unusual values without checking whether they are valid outliers.
 - Forgetting to assign the result of `drop` or `rename`.
 - Cleaning the original raw file rather than preserving an untouched copy.
-
-## 12. Practice
-
-Create a DataFrame with inconsistent spaces, text case, duplicate rows and invalid marks. Clean the text, identify duplicates, standardize categories and flag invalid marks. Explain every change you make.
-
-**Checkpoint:** A good cleaning step should have a reason. Never clean data only to make the table look neat.

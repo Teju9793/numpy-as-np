@@ -1,7 +1,5 @@
 # 01 — Pandas Fundamentals
 
-> **Goal:** Understand what Pandas does, why it is useful after NumPy, and how tabular data is represented.
-
 ## 1. Why do we need Pandas?
 
 NumPy is excellent for numerical arrays. But real datasets often contain column names, dates, text, missing values and different types of information in the same table.
@@ -45,6 +43,15 @@ df = pd.DataFrame(data)
 print(df)
 ```
 
+**Output:**
+
+```text
+   Name  Age  Marks
+0  Asha   19     85
+1  Ravi   20     72
+2  Maya   19     91
+```
+
 Output:
 ```text
    Name  Age  Marks
@@ -70,6 +77,15 @@ df = pd.DataFrame(
 print(df)
 ```
 
+**Output:**
+
+```text
+     Marks
+S01     85
+S02     72
+S03     91
+```
+
 An index is not necessarily a unique student ID unless you enforce that rule. It is a row label used for selection and alignment.
 
 ## 5. Series versus DataFrame
@@ -88,11 +104,23 @@ marks = df["Marks"]
 print(type(marks))
 ```
 
+**Output:**
+
+```text
+<class 'pandas.Series'>
+```
+
 Selecting it with double brackets returns a DataFrame:
 
 ```python
 marks_table = df[["Marks"]]
 print(type(marks_table))
+```
+
+**Output:**
+
+```text
+<class 'pandas.DataFrame'>
 ```
 
 This small difference matters because downstream operations may expect a 1-D Series or a 2-D DataFrame.
@@ -104,6 +132,15 @@ marks = pd.Series([85, 72, 91], index=["Asha", "Ravi", "Maya"], name="Marks")
 print(marks)
 ```
 
+**Output:**
+
+```text
+Asha    85
+Ravi    72
+Maya    91
+Name: Marks, dtype: int64
+```
+
 A Series contains values plus an index. You can think of it as one labeled column.
 
 ## 7. Pandas and NumPy relationship
@@ -113,6 +150,12 @@ Pandas is built to work naturally with NumPy and the wider Python data ecosystem
 ```python
 marks = df["Marks"].to_numpy()
 print(marks)
+```
+
+**Output:**
+
+```text
+[85 72 91]
 ```
 
 But do not assume every DataFrame is a single homogeneous NumPy matrix: different columns may have different data types.
@@ -127,6 +170,38 @@ print(df.index)
 print(df.dtypes)
 print(df.info())
 print(df.describe())
+```
+
+**Output:**
+
+```text
+     Marks
+S01     85
+S02     72
+S03     91
+(3, 1)
+Index(['Marks'], dtype='str')
+Index(['S01', 'S02', 'S03'], dtype='str')
+Marks    int64
+dtype: object
+<class 'pandas.DataFrame'>
+Index: 3 entries, S01 to S03
+Data columns (total 1 columns):
+ #   Column  Non-Null Count  Dtype
+---  ------  --------------  -----
+ 0   Marks   3 non-null      int64
+dtypes: int64(1)
+memory usage: 48.0+ bytes
+None
+           Marks
+count   3.000000
+mean   82.666667
+std     9.712535
+min    72.000000
+25%    78.500000
+50%    85.000000
+75%    88.000000
+max    91.000000
 ```
 
 What each tells you:
@@ -158,13 +233,3 @@ Pandas helps with the data preparation before model training.
 - Forgetting that `df.shape` returns (rows, columns).
 - Treating all columns as numeric.
 - Using `print(df.info())`: `info()` prints its report and returns None, so this can display an extra None.
-
-## 11. Practice
-
-1. Create a DataFrame with Name, Age and Marks for five students.
-2. Print its shape, columns, index and dtypes.
-3. Select the Marks column and check its type.
-4. Select Marks using double brackets and compare the result.
-5. Convert the Marks Series to a NumPy array.
-
-**Checkpoint:** Explain the difference between a Series, a DataFrame and an index before continuing.

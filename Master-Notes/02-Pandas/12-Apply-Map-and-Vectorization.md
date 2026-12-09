@@ -1,7 +1,5 @@
 # 12 — apply, map and Vectorization in Pandas
 
-> **Goal:** Transform values with the right tool and avoid slow or unnecessary row-wise Python operations.
-
 ## 1. Why transform columns?
 
 Data preparation often requires new columns: convert marks into grades, calculate tax, standardize text or combine information. Pandas offers several approaches, and the right choice depends on whether the transformation is element-wise, column-wise or row-wise.
@@ -17,6 +15,16 @@ df = pd.DataFrame({"Grade": ["A", "B", "A", "C"]})
 points = {"A": 10, "B": 8, "C": 6}
 df["Points"] = df["Grade"].map(points)
 print(df)
+```
+
+**Output:**
+
+```text
+  Grade  Points
+0     A      10
+1     B       8
+2     A      10
+3     C       6
 ```
 
 Values not present in the mapping dictionary become missing. Check for unexpected categories before relying on the output.
@@ -35,6 +43,15 @@ def grade(score):
     return "Fail"
 
 print(marks.apply(grade))
+```
+
+**Output:**
+
+```text
+0    Fail
+1    Pass
+2       A
+dtype: str
 ```
 
 This is flexible, but for simple arithmetic and comparisons, vectorized expressions are often faster and clearer.
@@ -125,14 +142,3 @@ This can make transformation pipelines easier to chain without repeatedly assign
 - Confusing `axis=0` and `axis=1`.
 - Writing conditions in the wrong order in `np.select`.
 - Assuming every custom Python function is automatically vectorized.
-
-## 10. Practice
-
-1. Map letter grades to numeric points.
-2. Write a function to classify marks using Series.apply.
-3. Create a total column using vectorized addition.
-4. Use np.where to create a pass/fail column.
-5. Use np.select for three grade bands.
-6. Compare a row-wise apply expression with a vectorized expression on a larger DataFrame.
-
-**Checkpoint:** Prefer built-in vectorized operations when they express the task clearly; use apply when you genuinely need a custom function.

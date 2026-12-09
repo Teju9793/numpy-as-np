@@ -1,7 +1,5 @@
 # 01 — Data Visualization Fundamentals
 
-> **Goal:** Understand why we visualize data, choose an appropriate chart and avoid misleading visual communication.
-
 ## 1. What is data visualization?
 
 Data visualization is the presentation of information using charts, plots and graphs. Instead of reading hundreds of numbers, a viewer can quickly notice patterns, comparisons, trends, clusters and unusual values.
@@ -38,8 +36,6 @@ A chart is not decoration. It should answer a question.
 ## 3A. See the main graph types
 
 Before writing plotting code, compare these visual examples. Each graph answers a different question.
-
-![Line, bar, histogram and scatter plot examples](./ml-graph-gallery.svg)
 
 - **Line:** follow a value across time or another ordered sequence.
 - **Bar:** compare values between categories.
@@ -111,13 +107,3 @@ Every chart should make these clear:
 5. Add title, axis labels and units.
 6. Check for misleading scales or clutter.
 7. Explain the insight in one or two sentences.
-
-## 10. Practice
-
-For a student dataset containing department, marks, attendance and study hours, choose:
-1. A chart to compare average marks by department.
-2. A chart to show the distribution of marks.
-3. A chart to inspect the relationship between study hours and marks.
-4. A chart to compare attendance over a semester.
-
-**Checkpoint:** Before writing plotting code, state the question and the variable types. The chart choice should follow from those.

@@ -1,7 +1,5 @@
 # 08 — String and Date Operations in Pandas
 
-> **Goal:** Clean text columns and extract useful information from date/time columns.
-
 ## 1. The .str accessor
 
 Pandas provides vectorized string operations through `.str`. This lets you apply a string method to every value in a Series.
@@ -11,9 +9,15 @@ import pandas as pd
 
 names = pd.Series([" Asha ", "RAVI", "maya"])
 print(names.str.strip())
-# 0    Asha
-# 1    RAVI
-# 2    maya
+```
+
+**Output:**
+
+```text
+0    Asha
+1    RAVI
+2    maya
+dtype: str
 ```
 
 The values should be string-like. Missing values are generally preserved as missing.
@@ -31,6 +35,35 @@ s.str.replace(" ", "_", regex=False)
 s.str.len()         # string length
 ```
 
+**Output:**
+
+```text
+0        Data Science
+1    machine learning
+2              PYTHON
+dtype: str
+0       data science 
+1    machine learning
+2              python
+dtype: str
+0       DATA SCIENCE 
+1    MACHINE LEARNING
+2              PYTHON
+dtype: str
+0       Data Science 
+1    Machine Learning
+2              Python
+dtype: str
+0      _Data_Science_
+1    machine_learning
+2              PYTHON
+dtype: str
+0    14
+1    16
+2     6
+dtype: int64
+```
+
 Use `regex=False` when you want literal text replacement rather than a regular expression.
 
 ## 3. Search within text
@@ -39,6 +72,14 @@ Use `regex=False` when you want literal text replacement rather than a regular e
 emails = pd.Series(["a@example.com", "b@gmail.com", "c@example.com"])
 mask = emails.str.contains("example", case=False, na=False)
 print(emails[mask])
+```
+
+**Output:**
+
+```text
+0    a@example.com
+2    c@example.com
+dtype: str
 ```
 
 - `case=False`: ignore upper/lowercase differences.
@@ -54,6 +95,14 @@ parts = names.str.split(" ", expand=True)
 print(parts)
 ```
 
+**Output:**
+
+```text
+      0      1
+0  Asha  Kumar
+1  Ravi    Rao
+```
+
 With `expand=True`, the pieces are returned as separate columns. This is useful for parsing names or structured text, but check for missing or multi-part values.
 
 ## 5. Extract with regular expressions
@@ -62,6 +111,15 @@ With `expand=True`, the pieces are returned as separate columns. This is useful 
 codes = pd.Series(["ID-102", "ID-205", "XX-300"])
 numbers = codes.str.extract(r"(\d+)")
 print(numbers)
+```
+
+**Output:**
+
+```text
+     0
+0  102
+1  205
+2  300
 ```
 
 The expression `\d+` means one or more digits. Regex is powerful, but always test it on representative examples.
@@ -125,15 +183,3 @@ Here `MS` means month start. Resampling is useful for monthly, weekly or daily s
 - Misreading dates where day and month order is ambiguous.
 - Filtering timestamps without considering the time portion.
 - Applying a regex without testing its matching behavior.
-
-## 12. Practice
-
-1. Remove extra spaces from a name column.
-2. Convert all department names to uppercase.
-3. Find email addresses containing a chosen domain.
-4. Split full names into separate columns.
-5. Convert a date column to datetime.
-6. Extract year, month and weekday.
-7. Filter records from one month.
-
-**Checkpoint:** Use `.str` for text, `.dt` for dates and inspect the dtype before applying either accessor.

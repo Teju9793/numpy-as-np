@@ -1,7 +1,5 @@
 # 06 — Box Plots and Violin Plots
 
-> **Goal:** Compare distributions using quartiles, median, whiskers, potential outliers and density shape.
-
 ## 1. Why use box plots?
 
 A mean alone cannot describe a dataset. Two groups can have the same mean but very different spread. Box plots summarize the center and variability compactly.
@@ -35,11 +33,13 @@ plt.title("Exam Marks")
 plt.show()
 ```
 
-**Visual output preview — example 1**
+**Output:**
 
-![Example-specific chart preview](./outputs/ch06-single-box.svg)
+```text
+{'whiskers': [<matplotlib.lines.Line2D object at 0x7f368f492390>, <matplotlib.lines.Line2D object at 0x7f368f4932f0>], 'caps': [<matplotlib.lines.Line2D object at 0x7f368f490a40>, <matplotlib.lines.Line2D object at 0x7f368f490f20>], 'boxes': [<matplotlib.lines.Line2D object at 0x7f368f491c10>], 'medians': [<matplotlib.lines.Line2D object at 0x7f368f490da0>], 'fliers': [<matplotlib.lines.Line2D object at 0x7f368f490f50>], 'means': []}
+```
 
-**What to notice:** Compare medians and spread; points beyond whiskers may be unusual observations, not automatic errors.
+![Output](./outputs/ch06-ex01.png)
 
 ## 4. What do whiskers mean?
 
@@ -66,11 +66,7 @@ sns.boxplot(data=df, x="Department", y="Marks")
 plt.show()
 ```
 
-**Visual output preview — example 2**
-
-![Example-specific chart preview](./outputs/ch06-department-box.svg)
-
-**What to notice:** Compare medians and spread; points beyond whiskers may be unusual observations, not automatic errors.
+![Output](./outputs/ch06-ex02.png)
 
 This helps compare medians and spreads between departments.
 
@@ -83,11 +79,7 @@ sns.violinplot(data=df, x="Department", y="Marks", inner="quart")
 plt.show()
 ```
 
-**Visual output preview — example 3**
-
-![Example-specific chart preview](./outputs/ch06-department-box.svg)
-
-**What to notice:** Compare medians and spread; points beyond whiskers may be unusual observations, not automatic errors.
+![Output](./outputs/ch06-ex03.png)
 
 A wide section means the estimated density is higher around those values. The shape depends on smoothing choices and sample size.
 
@@ -117,13 +109,3 @@ Do not automatically remove outliers. Check the source and the purpose of the an
 - Comparing box plots without checking sample sizes.
 - Treating violin width as raw count.
 - Ignoring small sample sizes when interpreting density curves.
-
-## 10. Practice
-
-1. Create a box plot for marks.
-2. Compare marks across three departments.
-3. Identify median and IQR.
-4. Create a violin plot and compare the distribution shape.
-5. Investigate a potential outlier rather than deleting it automatically.
-
-**Checkpoint:** Use box plots for a compact statistical summary and violin plots when the distribution's shape matters.

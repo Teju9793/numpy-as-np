@@ -1,7 +1,5 @@
 # 09 — GroupBy and Aggregation in Pandas
 
-> **Goal:** Split data into groups, calculate summaries and understand the split–apply–combine pattern.
-
 ## 1. Why group data?
 
 Suppose a sales table contains thousands of transactions. You may want total sales per city, average order value per product or number of orders per month. Instead of writing loops for each group, Pandas provides `groupby`.
@@ -29,6 +27,16 @@ result = df.groupby("City")["Sales"].sum()
 print(result)
 ```
 
+**Output:**
+
+```text
+City
+Bengaluru    700
+Mysuru       400
+Tumkur       400
+Name: Sales, dtype: int64
+```
+
 The result contains the total Sales for each City.
 
 ## 4. Common aggregation functions
@@ -40,6 +48,41 @@ df.groupby("City")["Sales"].count()
 df.groupby("City")["Sales"].min()
 df.groupby("City")["Sales"].max()
 df.groupby("City")["Sales"].median()
+```
+
+**Output:**
+
+```text
+City
+Bengaluru    700
+Mysuru       400
+Tumkur       400
+Name: Sales, dtype: int64
+City
+Bengaluru    350.0
+Mysuru       400.0
+Tumkur       200.0
+Name: Sales, dtype: float64
+City
+Bengaluru    2
+Mysuru       1
+Tumkur       2
+Name: Sales, dtype: int64
+City
+Bengaluru    200
+Mysuru       400
+Tumkur       100
+Name: Sales, dtype: int64
+City
+Bengaluru    500
+Mysuru       400
+Tumkur       300
+Name: Sales, dtype: int64
+City
+Bengaluru    350.0
+Mysuru       400.0
+Tumkur       200.0
+Name: Sales, dtype: float64
 ```
 
 - `sum`: total.
@@ -54,6 +97,18 @@ df.groupby("City")["Sales"].median()
 df.groupby(["City", "Product"])["Sales"].sum()
 ```
 
+**Output:**
+
+```text
+City       Product
+Bengaluru  Book       500
+           Pen        200
+Mysuru     Book       400
+Tumkur     Book       300
+           Pen        100
+Name: Sales, dtype: int64
+```
+
 This creates groups for each City–Product combination.
 
 ## 6. Aggregate multiple statistics
@@ -61,6 +116,16 @@ This creates groups for each City–Product combination.
 ```python
 summary = df.groupby("City")["Sales"].agg(["sum", "mean", "count"])
 print(summary)
+```
+
+**Output:**
+
+```text
+           sum   mean  count
+City                        
+Bengaluru  700  350.0      2
+Mysuru     400  400.0      1
+Tumkur     400  200.0      2
 ```
 
 You can rename the output columns with named aggregation:
@@ -82,6 +147,17 @@ df.groupby("City").agg({
     "Sales": ["sum", "mean"],
     "Product": "count"
 })
+```
+
+**Output:**
+
+```text
+          Sales        Product
+            sum   mean   count
+City                          
+Bengaluru   700  350.0       2
+Mysuru      400  400.0       1
+Tumkur      400  200.0       2
 ```
 
 Different columns can use different aggregation functions. Inspect the resulting column labels because multiple aggregations can create a MultiIndex on columns.
@@ -121,14 +197,3 @@ Or call `reset_index()` after grouping. This turns group labels back into ordina
 - Forgetting that grouping keys often become the result index.
 - Using `apply` when `agg` or `transform` is simpler.
 - Grouping on inconsistent category spelling.
-
-## 12. Practice
-
-1. Calculate total sales per city.
-2. Calculate average sales per product.
-3. Group by city and product.
-4. Return sum, mean and transaction count.
-5. Add each city's total back to every original row using `transform`.
-6. Keep only cities whose total sales exceed a chosen threshold.
-
-**Checkpoint:** Decide whether you need one row per group (`agg`), one result per original row (`transform`) or whole groups selected by a rule (`filter`).

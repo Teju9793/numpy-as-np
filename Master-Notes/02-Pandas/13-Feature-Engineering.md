@@ -1,7 +1,5 @@
 # 13 — Feature Engineering with Pandas
 
-> **Goal:** Create useful input features from raw columns while avoiding leakage and preserving the meaning of the data.
-
 ## 1. What is a feature?
 
 A **feature** is an input variable used by an analysis or machine-learning model. For a student performance model, study hours and attendance may be features, while final marks may be the target.
@@ -65,6 +63,18 @@ age_group = pd.cut(ages, bins=bins, labels=labels, right=True)
 print(age_group)
 ```
 
+**Output:**
+
+```text
+0     0-20
+1    21-40
+2    21-40
+3    41-60
+4      61+
+dtype: category
+Categories (4, str): ['0-20' < '21-40' < '41-60' < '61+']
+```
+
 The exact boundary behavior depends on options such as `right` and `include_lowest`. Always check the interval definitions.
 
 ## 6. One-hot encoding categorical variables
@@ -75,6 +85,16 @@ Many ML algorithms require numerical inputs. One-hot encoding creates indicator 
 df = pd.DataFrame({"Department": ["CSE", "ECE", "CSE", "ISE"]})
 encoded = pd.get_dummies(df, columns=["Department"], dtype=int)
 print(encoded)
+```
+
+**Output:**
+
+```text
+   Department_CSE  Department_ECE  Department_ISE
+0               1               0               0
+1               0               1               0
+2               1               0               0
+3               0               0               1
 ```
 
 Each category becomes a separate 0/1 column. For production ML pipelines, scikit-learn's encoders can handle categories consistently between training and test data.
@@ -118,9 +138,3 @@ Use validation data and domain knowledge to assess usefulness.
 - Fitting scaling or imputation on the entire dataset.
 - Creating bins without checking their boundaries.
 - Assuming a new feature automatically improves model performance.
-
-## 12. Practice
-
-Use a student dataset to create total marks, average marks, attendance bands, weekday/month features and one-hot department columns. Identify which transformations must be fitted only on training data.
-
-**Checkpoint:** Every engineered feature should have a clear meaning, be available at prediction time and be created without leaking test information.

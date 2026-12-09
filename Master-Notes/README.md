@@ -1,25 +1,22 @@
-# Data Science Master Notes
+# AI/ML Master Notes
 
-A practical revision library for **Data Science, Machine Learning and AI**. These notes focus on concepts and workflows worth remembering—not exhaustive library documentation.
-
-## Learning path
+A revision library for Data Science and Machine Learning. Open a chapter when you forget something: each one explains the idea, shows a small example, and shows the real output.
 
 | Section | Focus | Chapters |
 |---|---|---:|
-| [01 — NumPy](01-NumPy/README.md) | Arrays, numerical computing, broadcasting, linear algebra and ML examples | 14 |
-| [02 — Pandas](02-Pandas/README.md) | Tabular data, cleaning, transformation, feature engineering and ML examples | 15 |
-| [03 — Data Visualization](03-Data-Visualization/README.md) | Matplotlib, Seaborn, EDA, graph examples and model diagnostics | 13 |
+| [01 — NumPy](01-NumPy/README.md) | Arrays, numerical computing, broadcasting, linear algebra | 14 |
+| [02 — Pandas](02-Pandas/README.md) | Tabular data, cleaning, transformation, feature engineering | 15 |
+| [03 — Data Visualization](03-Data-Visualization/README.md) | Matplotlib, Seaborn, EDA, model plots | 13 |
 
-## How to revise
+## How to use these notes
 
-1. Read the concept and why it matters.
-2. Trace the code and predict its output before running it.
-3. Compare your result with the expected output.
-4. For visualization, explain what each graph tells you.
-5. Review the ML connection and common mistakes.
+1. Read the idea and trace the code.
+2. Predict the output before looking at the **Output** block.
+3. For graphs, say in one sentence what the plot tells you.
+4. Re-run the code and change one thing to see what happens.
 
-## Scope
+## ML rules worth remembering
 
-The goal is to support classical ML and provide useful foundations for deep learning. For ML workflows, remember: split data first; fit learned preprocessing only on training data; apply the same fitted transformation to validation/test data.
+Split data first. Fit scalers, encoders and imputers on the training data only. Apply the same fitted transformation to validation and test data.
 
-**Style:** Simple English · Balanced explanations · Small and real-world examples · Expected outputs · Visual graph references · Tips, pitfalls and quick revision.
+*Outputs were generated with Python 3.12, NumPy 2.5, pandas 3.0, Matplotlib 3.11, seaborn 0.13 and scikit-learn 1.9. On older pandas (2.x) text columns show dtype `object` where these notes show `str`.*

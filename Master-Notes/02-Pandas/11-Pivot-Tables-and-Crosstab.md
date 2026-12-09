@@ -1,7 +1,5 @@
 # 11 — Pivot Tables and Crosstab in Pandas
 
-> **Goal:** Summarize data across categories using pivot tables and frequency tables.
-
 ## 1. Why pivot tables?
 
 A long transaction table may contain one row per sale. You may want a compact report showing total sales by city and product. A pivot table turns row-level records into a summary matrix.
@@ -31,6 +29,16 @@ table = pd.pivot_table(
 print(table)
 ```
 
+**Output:**
+
+```text
+Product     Book    Pen
+City                   
+Bengaluru  500.0  200.0
+Mysuru     400.0    NaN
+Tumkur     300.0  100.0
+```
+
 Meaning of parameters:
 - `data`: source DataFrame.
 - `values`: values to summarize.
@@ -50,6 +58,16 @@ pd.pivot_table(
 )
 ```
 
+**Output:**
+
+```text
+Product     Book    Pen
+City                   
+Bengaluru  500.0  200.0
+Mysuru     400.0    NaN
+Tumkur     300.0  100.0
+```
+
 The same layout can show average sales rather than total sales.
 
 ## 5. Handle missing combinations
@@ -67,6 +85,16 @@ pd.pivot_table(
 )
 ```
 
+**Output:**
+
+```text
+Product    Book  Pen
+City                
+Bengaluru   500  200
+Mysuru      400    0
+Tumkur      300  100
+```
+
 Use `fill_value=0` only if an absent combination should logically be represented as zero. Missing data and a true zero are not always the same thing.
 
 ## 6. Add margins
@@ -80,6 +108,17 @@ pd.pivot_table(
     aggfunc="sum",
     margins=True
 )
+```
+
+**Output:**
+
+```text
+Product      Book    Pen   All
+City                          
+Bengaluru   500.0  200.0   700
+Mysuru      400.0    NaN   400
+Tumkur      300.0  100.0   400
+All        1200.0  300.0  1500
 ```
 
 Margins add row and column totals, commonly labeled "All".
@@ -97,6 +136,15 @@ students = pd.DataFrame({
 print(pd.crosstab(students["Department"], students["Result"]))
 ```
 
+**Output:**
+
+```text
+Result      Fail  Pass
+Department            
+CSE            1     2
+ECE            0     2
+```
+
 Rows represent Department, columns represent Result, and each cell counts observations.
 
 ## 8. Normalize crosstab
@@ -107,6 +155,15 @@ pd.crosstab(
     students["Result"],
     normalize="index"
 )
+```
+
+**Output:**
+
+```text
+Result          Fail      Pass
+Department                    
+CSE         0.333333  0.666667
+ECE         0.000000  1.000000
 ```
 
 This shows row-wise proportions. Other normalization choices include columns or the whole table. Use percentages when comparing groups of different sizes.
@@ -125,13 +182,3 @@ If duplicate combinations exist, `pivot_table` is usually the appropriate summar
 - Filling missing combinations with zero without checking their meaning.
 - Interpreting raw counts when group sizes differ substantially.
 - Forgetting that a pivot table can produce hierarchical indexes or columns.
-
-## 11. Practice
-
-1. Create a sales pivot table by city and product.
-2. Change sum to mean.
-3. Add grand totals.
-4. Create a crosstab of department and pass/fail.
-5. Normalize the crosstab by row and explain the result.
-
-**Checkpoint:** Use pivot tables to summarize numeric values and crosstab to count category combinations.

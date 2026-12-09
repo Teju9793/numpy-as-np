@@ -1,7 +1,5 @@
 # 12 — Data Visualization for Machine Learning
 
-> **Goal:** Use plots to understand features, targets, model errors and model behavior without confusing exploration with proof.
-
 ## 1. Why visualize in ML?
 
 Visualization supports the machine-learning workflow:
@@ -15,6 +13,39 @@ Visualization supports the machine-learning workflow:
 
 Plots help diagnose and explain; they do not replace proper validation metrics.
 
+## Sample dataset used in this chapter
+
+Every example below uses this small dataset: two numeric features, a numeric target (regression) and a class target (classification).
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Sample ML dataset: two features, a numeric target and a class target
+rng = np.random.default_rng(42)
+n = 300
+df = pd.DataFrame({
+    "Feature1": rng.normal(50, 10, n),
+    "Feature2": rng.normal(0, 1, n),
+})
+df["Target"] = 3 * df["Feature1"] + 20 * df["Feature2"] + rng.normal(0, 12, n)
+df["TargetClass"] = np.where(df["Feature1"] + 8 * df["Feature2"] + rng.normal(0, 6, n) > 50, "Pass", "Fail")
+df.head()
+```
+
+**Output:**
+
+```text
+    Feature1  Feature2      Target TargetClass
+0  53.047171  1.727350  199.873442        Pass
+1  39.600159 -1.533861   81.192782        Fail
+2  57.504512  0.863828  205.083463        Pass
+3  59.405647 -0.328525  164.115387        Pass
+4  30.489648 -0.061324   82.603074        Fail
+```
+
 ## 2. Understand the target
 
 For regression, inspect the target distribution:
@@ -24,11 +55,7 @@ sns.histplot(data=df, x="Target", kde=True)
 plt.show()
 ```
 
-**Visual output preview**
-
-![Visual example preview 1](./outputs/ch05-marks-hist.svg)
-
-**What to notice:** Bars show the frequency or density in each interval. Notice the overall shape and where values are concentrated.
+![Output](./outputs/ch12-ex01.png)
 
 For classification, inspect class counts:
 
@@ -37,33 +64,20 @@ sns.countplot(data=df, x="TargetClass")
 plt.show()
 ```
 
-**Visual output preview**
-
-![Visual example preview 2](./outputs/ch04-count-departments.svg)
-
-**What to notice:** Compare the category heights and check whether the chart shows counts or a summarized value.
+![Output](./outputs/ch12-ex02.png)
 
 A highly imbalanced class distribution can affect model training and evaluation. Accuracy alone may be misleading.
 
 ## 3. Feature distributions and outliers
 
 ```python
-sns.histplot(data=df, x="Feature1", kde=True)
-sns.boxplot(data=df, x="Feature1")
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+sns.histplot(data=df, x="Feature1", kde=True, ax=axes[0])   # shape of the distribution
+sns.boxplot(data=df, x="Feature1", ax=axes[1])              # spread and outliers
 plt.show()
 ```
 
-**Visual output preview**
-
-![Visual example preview 3](./outputs/ch05-marks-hist.svg)
-
-**What to notice:** Bars show the frequency or density in each interval. Notice the overall shape and where values are concentrated.
-
-**Visual output preview**
-
-![Visual example preview 4](./outputs/ch06-single-box.svg)
-
-**What to notice:** Compare the median and spread. Distant points can be possible outliers and should be investigated.
+![Output](./outputs/ch12-ex03.png)
 
 Check whether values are skewed, contain unusual ranges or require transformations. Outliers are not automatically errors.
 
@@ -74,11 +88,7 @@ sns.scatterplot(data=df, x="Feature1", y="Feature2", hue="TargetClass")
 plt.show()
 ```
 
-**Visual output preview**
-
-![Visual example preview 5](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Each point is an observation. Look for direction, clusters, unusual points or a curved relationship.
+![Output](./outputs/ch12-ex04.png)
 
 This may reveal clusters or class separation. If many points overlap, use transparency or a sampling strategy.
 
@@ -87,24 +97,31 @@ This may reveal clusters or class separation. If many points overlap, use transp
 A confusion matrix compares true labels with predicted labels:
 
 ```python
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+# Train a quick classifier so we have predictions to evaluate
+X = df[["Feature1", "Feature2"]]
+y = df["TargetClass"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+clf = LogisticRegression().fit(X_train, y_train)
+y_pred = clf.predict(X_test)
+```
+```python
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
 cm = confusion_matrix(y_test, y_pred)
-ConfusionMatrixDisplay(confusion_matrix=cm).plot()
+ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=clf.classes_).plot()
 plt.show()
 ```
 
-**Visual output preview**
+**Output:**
 
-![Visual example preview 6](./outputs/ch12-confusion-matrix.svg)
+```text
+<sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay object at 0x7f368f3e5c10>
+```
 
-**What to notice:** The diagonal shows correct predictions; off-diagonal cells show misclassifications.
-
-**Visual output preview**
-
-![Visual example preview 7](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Predictions closer to the diagonal are closer to the actual values.
+![Output](./outputs/ch12-ex05.png)
 
 For binary classification:
 - true positive: positive correctly predicted,
@@ -122,7 +139,16 @@ Residual = Actual - Predicted
 ]
 
 ```python
-residuals = y_test - y_pred
+from sklearn.linear_model import LinearRegression
+
+# Train a quick regression model so we have predictions to evaluate
+y = df["Target"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+reg = LinearRegression().fit(X_train, y_train)
+y_pred = reg.predict(X_test)
+```
+```python
+residuals = y_test - y_pred      # residual = actual - predicted
 
 plt.scatter(y_pred, residuals)
 plt.axhline(0, linestyle="--")
@@ -132,17 +158,7 @@ plt.title("Residual Plot")
 plt.show()
 ```
 
-**Visual output preview**
-
-![Visual example preview 8](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Each point is an observation. Look for direction, clusters, unusual points or a curved relationship.
-
-**Visual output preview**
-
-![Visual example preview 9](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Look for a random band around zero. A curve or changing spread may indicate model errors.
+![Output](./outputs/ch12-ex06.png)
 
 A pattern in residuals may suggest nonlinearity, changing variance or missing structure. A random cloud around zero is often desirable, but it is not the only diagnostic.
 
@@ -156,17 +172,7 @@ plt.title("Actual vs Predicted")
 plt.show()
 ```
 
-**Visual output preview**
-
-![Visual example preview 10](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Each point is an observation. Look for direction, clusters, unusual points or a curved relationship.
-
-**Visual output preview**
-
-![Visual example preview 11](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Predictions closer to the diagonal are closer to the actual values.
+![Output](./outputs/ch12-ex07.png)
 
 Perfect predictions would lie on the diagonal (y=x). Add a reference line when the axes share comparable scales.
 
@@ -194,15 +200,3 @@ Exploratory plots can be made on training data, but do not use test-set informat
 - Treating feature importance as causal evidence.
 - Tuning repeatedly on the test set.
 - Drawing conclusions from training performance alone.
-
-## 12. Practice
-
-Train a simple regression or classification model and create:
-1. Target distribution plot.
-2. Feature histogram and box plot.
-3. Correlation heatmap for numeric features.
-4. Confusion matrix (classification) or actual-vs-predicted plot (regression).
-5. Residual plot for regression.
-6. A short explanation of what each plot reveals and what it cannot prove.
-
-**Checkpoint:** Visualization is a diagnostic partner to ML metrics. Use it to ask better questions, then validate those questions with sound evaluation.

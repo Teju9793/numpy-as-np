@@ -1,7 +1,5 @@
 # 05 — Histograms and Distributions
 
-> **Goal:** Understand how numerical data is distributed and how histogram bins affect what you see.
-
 ## 1. What is a distribution?
 
 A distribution describes how values are spread. It can show:
@@ -29,11 +27,7 @@ plt.title("Distribution of Exam Marks")
 plt.show()
 ```
 
-**Visual output preview — example 1**
-
-![Code-matched output preview](./outputs/ch05-marks-hist.svg)
-
-**What to notice:** Bars show how many observations fall in each interval. Compare the shape, centre and spread.
+![Output](./outputs/ch05-ex01.png)
 
 - x-axis: value intervals.
 - y-axis: frequency (count) by default.
@@ -53,11 +47,9 @@ plt.hist(marks, bins=10)
 plt.show()
 ```
 
-**Visual output preview — example 2**
+![Output](./outputs/ch05-ex02.png)
 
-![Code-matched output preview](./outputs/ch05-marks-3bins.svg)
-
-**What to notice:** Bars show how many observations fall in each interval. Compare the shape, centre and spread.
+![Output](./outputs/ch05-ex03.png)
 
 Compare both charts and notice how the visible detail changes.
 
@@ -69,11 +61,7 @@ plt.hist(marks, bins=bins, edgecolor="black")
 plt.show()
 ```
 
-**Visual output preview — example 3**
-
-![Code-matched output preview](./outputs/ch05-explicit-bins.svg)
-
-**What to notice:** Bars show how many observations fall in each interval. Compare the shape, centre and spread.
+![Output](./outputs/ch05-ex04.png)
 
 Explicit edges are useful when intervals have real-world meaning, such as mark bands or age groups.
 
@@ -87,11 +75,7 @@ plt.ylabel("Density")
 plt.show()
 ```
 
-**Visual output preview — example 4**
-
-![Code-matched output preview](./outputs/ch05-density-hist.svg)
-
-**What to notice:** Bars show how many observations fall in each interval. Compare the shape, centre and spread.
+![Output](./outputs/ch05-ex05.png)
 
 Density is not the same as raw count. It is useful when comparing distributions with different sample sizes.
 
@@ -126,11 +110,7 @@ sns.histplot(data=df, x="Marks", bins=5, kde=True)
 plt.show()
 ```
 
-**Visual output preview — example 5**
-
-![Code-matched output preview](./outputs/ch05-marks-hist.svg)
-
-**What to notice:** Bars show how many observations fall in each interval. Compare the shape, centre and spread.
+![Output](./outputs/ch05-ex06.png)
 
 KDE (kernel density estimation) creates a smoothed estimate of the distribution. It is a guide, not a direct count of observations, and can be misleading with very small samples or unsuitable bandwidths.
 
@@ -141,13 +121,3 @@ KDE (kernel density estimation) creates a smoothed estimate of the distribution.
 - Interpreting density as count.
 - Comparing histograms with different bin edges without care.
 - Assuming a smooth KDE curve represents the exact data distribution.
-
-## 10. Practice
-
-1. Plot a histogram of 100 exam marks.
-2. Compare 5 bins and 20 bins.
-3. Use explicit mark intervals from 0 to 100.
-4. Plot a density histogram.
-5. Identify whether a sample is symmetric, skewed or multimodal.
-
-**Checkpoint:** A histogram answers “how are numerical values distributed?”, and bin choice controls the level of detail.

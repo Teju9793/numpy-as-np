@@ -1,16 +1,18 @@
 # 13 — Graph Gallery: Read the Plot, Understand the Data
 
-> 🟣 **VISUAL LEARNING LAB** · Learn which graph to choose, how to create it and what the output tells you.
-
 A graph is useful when you can explain its axes, patterns and values. The gallery below gives you a quick visual reference.
-
-![Line, bar, histogram, scatter plot examples](./ml-graph-gallery.svg)
 
 ## 1. Line plot — change over time
 
 **Question:** How did marks change across weekly tests?
 
-~~~python
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+```
+```python
 import matplotlib.pyplot as plt
 
 weeks = [1, 2, 3, 4, 5]
@@ -22,9 +24,9 @@ plt.xlabel("Week")
 plt.ylabel("Marks")
 plt.grid(alpha=0.3)
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/line-plot.svg)
+![Output](./outputs/ch13-ex01.png)
 
 **How to read it:** x-axis = week; y-axis = marks. The upward line shows marks increased in this example.
 
@@ -34,7 +36,7 @@ plt.show()
 
 **Question:** Which department has the highest average score?
 
-~~~python
+```python
 departments = ["CSE", "ECE", "ME"]
 average_marks = [72, 65, 58]
 
@@ -43,9 +45,9 @@ plt.title("Average Marks by Department")
 plt.xlabel("Department")
 plt.ylabel("Average Marks")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/bar-chart.svg)
+![Output](./outputs/ch13-ex02.png)
 
 **How to read it:** each bar is a category. Taller bars mean larger values. CSE has the highest average here.
 
@@ -55,7 +57,7 @@ plt.show()
 
 **Question:** Where are most student marks concentrated?
 
-~~~python
+```python
 marks = [35, 40, 45, 48, 50, 52, 55, 58, 60, 62,
          65, 68, 70, 72, 75, 78, 80, 85, 88, 92]
 
@@ -64,9 +66,9 @@ plt.title("Distribution of Student Marks")
 plt.xlabel("Marks")
 plt.ylabel("Number of Students")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/histogram.svg)
+![Output](./outputs/ch13-ex03.png)
 
 **How to read it:** x-axis contains mark intervals (bins); y-axis shows the number of observations in each interval.
 
@@ -74,7 +76,7 @@ plt.show()
 
 ## 4. Scatter plot — inspect relationships
 
-~~~python
+```python
 hours = [1, 2, 2, 3, 4, 4, 5, 6]
 marks = [35, 42, 48, 50, 60, 65, 72, 85]
 
@@ -83,9 +85,9 @@ plt.title("Study Hours vs Marks")
 plt.xlabel("Study Hours")
 plt.ylabel("Marks")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/scatter-plot.svg)
+![Output](./outputs/ch13-ex04.png)
 
 **How to read it:** each dot is one student. The upward pattern suggests a positive association in this small sample. Correlation does not prove causation.
 
@@ -93,17 +95,23 @@ plt.show()
 
 ## 5. Box plot — spread and possible outliers
 
-~~~python
+```python
 class_a = [45, 50, 52, 55, 58, 60, 62, 65, 68]
 class_b = [30, 42, 50, 55, 60, 70, 82, 90, 98]
 
-plt.boxplot([class_a, class_b], labels=["Class A", "Class B"])
+plt.boxplot([class_a, class_b], tick_labels=["Class A", "Class B"])
 plt.title("Marks Spread by Class")
 plt.ylabel("Marks")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/box-plot.svg)
+**Output:**
+
+```text
+{'whiskers': [<matplotlib.lines.Line2D object at 0x7f368f667f20>, <matplotlib.lines.Line2D object at 0x7f368f6652b0>, <matplotlib.lines.Line2D object at 0x7f368f666330>, <matplotlib.lines.Line2D object at 0x7f368f5d6660>], 'caps': [<matplotlib.lines.Line2D object at 0x7f368f667800>, <matplotlib.lines.Line2D object at 0x7f368f665880>, <matplotlib.lines.Line2D object at 0x7f368f5d6ea0>, <matplotlib.lines.Line2D object at 0x7f368f5d5850>], 'boxes': [<matplotlib.lines.Line2D object at 0x7f368f667620>, <matplotlib.lines.Line2D object at 0x7f368f666de0>], 'medians': [<matplotlib.lines.Line2D object at 0x7f368f667470>, <matplotlib.lines.Line2D object at 0x7f368f5d6180>], 'fliers': [<matplotlib.lines.Line2D object at 0x7f368f6657f0>, <matplotlib.lines.Line2D object at 0x7f368f5d6f90>], 'means': []}
+```
+
+![Output](./outputs/ch13-ex05.png)
 
 **How to read it:**
 - Middle line = median.
@@ -115,7 +123,7 @@ An outlier is not automatically an error. Investigate before removing it.
 
 ## 6. Correlation heatmap — compare numeric features
 
-~~~python
+```python
 import pandas as pd
 import seaborn as sns
 
@@ -129,9 +137,9 @@ corr = data.corr(numeric_only=True)
 sns.heatmap(corr, annot=True, cmap="coolwarm", vmin=-1, vmax=1)
 plt.title("Feature Correlation Heatmap")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/heatmap.svg)
+![Output](./outputs/ch13-ex06.png)
 
 **How to read it:** correlation ranges from -1 to +1.
 
@@ -145,21 +153,43 @@ Correlation does not prove causation and may miss nonlinear relationships.
 
 ## 7. Confusion matrix — classification results
 
-~~~python
+```python
+from sklearn.datasets import make_classification, make_regression
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression, LinearRegression
+
+# Classification example: two features, two classes
+X, y = make_classification(n_samples=300, n_features=2, n_informative=2, n_redundant=0, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+y_pred = LogisticRegression().fit(X_train, y_train).predict(X_test)
+```
+```python
 from sklearn.metrics import ConfusionMatrixDisplay
 
 ConfusionMatrixDisplay.from_predictions(y_test, y_pred)
 plt.title("Confusion Matrix")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/confusion-matrix.svg)
+**Output:**
+
+```text
+<sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay object at 0x7f368c46ddf0>
+```
+
+![Output](./outputs/ch13-ex07.png)
 
 It compares actual classes with predicted classes and helps identify false positives and false negatives.
 
 ## 8. Actual versus predicted — regression results
 
-~~~python
+```python
+# Regression example: one numeric target
+X, y = make_regression(n_samples=200, n_features=3, noise=15, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+y_pred = LinearRegression().fit(X_train, y_train).predict(X_test)
+```
+```python
 plt.scatter(y_test, y_pred)
 low = min(y_test.min(), y_pred.min())
 high = max(y_test.max(), y_pred.max())
@@ -168,15 +198,15 @@ plt.xlabel("Actual")
 plt.ylabel("Predicted")
 plt.title("Actual vs Predicted")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/actual-predicted.svg)
+![Output](./outputs/ch13-ex08.png)
 
 Points close to the diagonal represent predictions close to actual values.
 
 ## 9. Residual plot — inspect model errors
 
-~~~python
+```python
 residuals = y_test - y_pred
 plt.scatter(y_pred, residuals)
 plt.axhline(0, linestyle="--")
@@ -184,9 +214,9 @@ plt.xlabel("Predicted")
 plt.ylabel("Residual")
 plt.title("Residual Plot")
 plt.show()
-~~~
+```
 
-![Rendered graph output preview](./outputs/residual-plot.svg)
+![Output](./outputs/ch13-ex09.png)
 
 Residual = actual − predicted. Patterns may reveal issues that a single error score hides.
 
@@ -211,7 +241,3 @@ Residual = actual − predicted. Patterns may reveal issues that a single error 
 - Use transparency when scatter points overlap.
 - Investigate outliers before removing them.
 - Do not repeatedly tune a model using the final test set.
-
-**Practice:** Use a student dataset to create a histogram, department bar chart, study-hours scatter plot, box plot and numeric correlation heatmap. Write one sentence explaining what each graph reveals.
-
-**Checkpoint:** You are learning data visualization for EDA and ML when you can explain what question a graph answers—not just remember its syntax.

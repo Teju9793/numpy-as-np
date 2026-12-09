@@ -1,7 +1,5 @@
 # 04 — Bar Plots and Count Plots
 
-> **Goal:** Compare categories, distinguish precomputed summaries from raw observation counts, and choose the correct chart.
-
 ## 1. Bar plot — compare values across categories
 
 A bar plot displays a numerical value for each category. The values may be totals, averages, percentages or another statistic.
@@ -20,11 +18,7 @@ ax.set_ylabel("Average Marks")
 plt.show()
 ```
 
-**Visual output preview — example 1**
-
-![Department chart output 1](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Compare bar heights across categories. Check what each bar measures: a count, total, average or other summary.
+![Output](./outputs/ch04-ex01.png)
 
 Each bar height represents a value already calculated for that category.
 
@@ -38,11 +32,7 @@ ax.set_ylabel("Department")
 plt.show()
 ```
 
-**Visual output preview — example 2**
-
-![Department chart output 2](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Compare bar heights across categories. Check what each bar measures: a count, total, average or other summary.
+![Output](./outputs/ch04-ex02.png)
 
 Horizontal bars are useful when category labels are long.
 
@@ -64,18 +54,7 @@ plt.title("Number of Students by Department")
 plt.show()
 ```
 
-**Visual output preview — example 3**
-
-![Department chart output 3](./outputs/ch04-count-departments.svg)
-
-**What to notice:** Compare bar heights across categories. Check what each bar measures: a count, total, average or other summary.
-
-
-**Visual output preview — example 3**
-
-![Department chart output 4](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch04-ex03.png)
 
 You do not need to calculate the counts first; Seaborn does that from the observations.
 
@@ -113,11 +92,7 @@ ax.legend()
 plt.show()
 ```
 
-**Visual output preview — example 4**
-
-![Department chart output 5](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Compare bar heights across categories. Check what each bar measures: a count, total, average or other summary.
+![Output](./outputs/ch04-ex04.png)
 
 The small horizontal offsets place the two bars side by side.
 
@@ -133,11 +108,7 @@ ax.legend()
 plt.show()
 ```
 
-**Visual output preview — example 5**
-
-![Department chart output 6](./outputs/ch04-department-marks.svg)
-
-**What to notice:** Compare bar heights across categories. Check what each bar measures: a count, total, average or other summary.
+![Output](./outputs/ch04-ex05.png)
 
 Stacked bars are useful for part-to-whole comparisons, but middle segments are harder to compare across categories because they do not share a common baseline.
 
@@ -161,13 +132,3 @@ For some non-bar charts, truncated axes can be appropriate if clearly labeled; b
 - Showing too many categories in one chart.
 - Stacking categories when precise comparison between segments is important.
 - Not labeling what the bar height represents.
-
-## 10. Practice
-
-1. Create a bar chart of average marks by department.
-2. Create a count plot from a raw student table.
-3. Compare two years using grouped bars.
-4. Show pass/fail counts with a stacked bar.
-5. Explain why a count plot and bar plot answer different questions.
-
-**Checkpoint:** Ask: “Do I have raw category observations, or do I already have a number for each category?” That decides count plot versus bar plot.

@@ -1,7 +1,5 @@
 # 13 — NumPy in a Machine Learning Workflow
 
-> **Goal:** Connect the NumPy concepts to a small end-to-end ML-style workflow: represent features, inspect shapes, clean data, normalize values and calculate predictions.
-
 ## 1. Represent a dataset
 
 A typical tabular ML dataset has:
@@ -27,6 +25,13 @@ print(X.shape)  # (4, 2)
 print(y.shape)  # (4,)
 ```
 
+**Output:**
+
+```text
+(4, 2)
+(4,)
+```
+
 There are four samples and two features. There is one target value per sample.
 
 ## 2. Inspect before calculating
@@ -38,6 +43,15 @@ print(X.min(axis=0))
 print(X.max(axis=0))
 ```
 
+**Output:**
+
+```text
+2
+float64
+[ 1. 60.]
+[ 6. 90.]
+```
+
 Checking shape, dtype and value ranges helps detect mistakes before model training.
 
 ## 3. Handle missing values
@@ -46,12 +60,17 @@ Checking shape, dtype and value ranges helps detect mistakes before model traini
 data = np.array([10.0, 20.0, np.nan, 40.0])
 missing_mask = np.isnan(data)
 print(missing_mask)
-# [False False  True False]
 
 mean_value = np.nanmean(data)
 data[missing_mask] = mean_value
 print(data)
-# [10.         20.         23.33333333 40.        ]
+```
+
+**Output:**
+
+```text
+[False False  True False]
+[10.         20.         23.33333333 40.        ]
 ```
 
 This illustrates mean imputation for one numerical column. In a real workflow, calculate imputation values using training data only, then apply the same values to validation/test data to avoid data leakage.
@@ -107,6 +126,12 @@ predictions = X @ weights + bias
 print(predictions)
 ```
 
+**Output:**
+
+```text
+[40. 54. 68. 31.]
+```
+
 The model calculates a weighted sum of features plus a bias. This is the core shape of many linear models.
 
 ## 7. Calculate an error metric
@@ -123,6 +148,12 @@ predicted = np.array([44.0, 68.0, 80.0, 40.0])
 
 mae = np.mean(np.abs(actual - predicted))
 print(mae)  # 3.75
+```
+
+**Output:**
+
+```text
+3.5
 ```
 
 This tells us the average absolute prediction error is 3.75 score points for this example.
@@ -168,5 +199,3 @@ Create an array with at least 10 students and two features (study hours and atte
 5. Create a simple weight vector and calculate a score estimate.
 6. Calculate MAE against a target array you define.
 7. Explain what each output means.
-
-**Checkpoint:** NumPy is not just a collection of functions. It is the numerical foundation for representing, transforming and calculating with data in many ML workflows.

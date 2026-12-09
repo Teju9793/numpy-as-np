@@ -1,7 +1,5 @@
 # 12 — Linear Algebra with NumPy for Machine Learning
 
-> **Goal:** Understand vectors, matrices, dot products, matrix multiplication and a few essential linear algebra operations used in ML.
-
 ## 1. What is linear algebra?
 
 Linear algebra is the mathematics of vectors and matrices. Machine learning uses it to represent datasets, combine features with weights and transform numerical information.
@@ -24,6 +22,13 @@ print(v.shape)  # (3,)
 print(A.shape)  # (2, 2)
 ```
 
+**Output:**
+
+```text
+(3,)
+(2, 2)
+```
+
 A 1-D NumPy vector has one axis. A 2-D matrix has two axes.
 
 ## 3. Dot product of two vectors
@@ -41,6 +46,13 @@ print(np.dot(a, b))  # 23
 print(a @ b)         # 23
 ```
 
+**Output:**
+
+```text
+23
+23
+```
+
 For 1-D vectors, `@` gives the dot product.
 
 ## 4. Matrix multiplication
@@ -56,8 +68,13 @@ B = np.array([[5, 6],
               [7, 8]])
 
 print(A @ B)
-# [[19 22]
-#  [43 50]]
+```
+
+**Output:**
+
+```text
+[[19 22]
+ [43 50]]
 ```
 
 Trace the top-left value:
@@ -74,9 +91,14 @@ Use `@` or `np.matmul` for matrix multiplication. `A * B` is element-wise multip
 A = np.array([[1, 2, 3],
               [4, 5, 6]])
 print(A.T)
-# [[1 4]
-#  [2 5]
-#  [3 6]]
+```
+
+**Output:**
+
+```text
+[[1 4]
+ [2 5]
+ [3 6]]
 ```
 
 Transpose swaps rows and columns. It is frequently used to align dimensions for matrix operations.
@@ -88,9 +110,14 @@ An identity matrix has ones on its main diagonal and zeros elsewhere:
 ```python
 I = np.eye(3)
 print(I)
-# [[1. 0. 0.]
-#  [0. 1. 0.]
-#  [0. 0. 1.]]
+```
+
+**Output:**
+
+```text
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
 ```
 
 For compatible matrices, multiplying by the identity leaves the matrix unchanged: (AI=A) and (IA=A).
@@ -105,6 +132,14 @@ print(np.linalg.det(A))  # approximately 10
 print(np.linalg.inv(A))
 ```
 
+**Output:**
+
+```text
+10.000000000000002
+[[ 0.6 -0.7]
+ [-0.2  0.4]]
+```
+
 The determinant indicates whether a square matrix is singular. A square matrix has an inverse only when it is non-singular (determinant is non-zero in exact mathematics).
 
 In practical numerical work, avoid calculating an inverse just to solve (Ax=b). Prefer:
@@ -113,6 +148,12 @@ In practical numerical work, avoid calculating an inverse just to solve (Ax=b). 
 b = np.array([1.0, 2.0])
 solution = np.linalg.solve(A, b)
 print(solution)
+```
+
+**Output:**
+
+```text
+[-0.8  0.6]
 ```
 
 This is generally more numerically appropriate and efficient than explicitly computing `inv(A) @ b`.
@@ -124,6 +165,12 @@ A norm measures the size or length of a vector.
 ```python
 v = np.array([3, 4])
 print(np.linalg.norm(v))  # 5.0
+```
+
+**Output:**
+
+```text
+5.0
 ```
 
 For the Euclidean norm: (sqrt{3^2+4^2}=5).
@@ -152,7 +199,12 @@ b = 1.0
 
 predictions = X @ w + b
 print(predictions)
-# [ 5.5 10.5 15.5]
+```
+
+**Output:**
+
+```text
+[ 5.5 10.5 15.5]
 ```
 
 For the first sample: (1\times0.5 + 2\times2 + 1 = 5.5).
@@ -164,13 +216,3 @@ For the first sample: (1\times0.5 + 2\times2 + 1 = 5.5).
 - Assuming every square matrix has an inverse.
 - Using an explicit inverse when `np.linalg.solve` is the better tool.
 - Forgetting that a 1-D vector and a 2-D column matrix have different shapes.
-
-## 11. Practice
-
-1. Calculate the dot product of `[1, 2, 3]` and `[4, 5, 6]`.
-2. Multiply a `(2, 3)` matrix by a `(3, 2)` matrix.
-3. Explain why a `(2, 3)` matrix cannot multiply a `(2, 2)` matrix in that order.
-4. Use `np.linalg.solve` to solve a small system of linear equations.
-5. Calculate the length of vector `[6, 8]`.
-
-**Checkpoint:** Before using `@`, check the two matrix shapes and confirm that the inner dimensions match.

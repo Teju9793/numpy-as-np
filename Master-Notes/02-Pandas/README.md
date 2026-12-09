@@ -28,6 +28,6 @@ Inspect, clean, transform and prepare tabular data.
 - Clean missing and inconsistent data
 - Group, merge and transform
 - Engineer features without leakage
-- Practice common operations with expected outputs
+- Run the examples and compare with the shown outputs
 
 [← Back to Master Notes](../README.md)

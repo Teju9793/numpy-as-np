@@ -1,7 +1,5 @@
 # 08 — Vectorization and Performance
 
-> **Goal:** Replace unnecessary Python loops with array operations, understand why vectorization helps, and measure performance fairly.
-
 ## 1. What is vectorization?
 
 **Vectorization** means expressing an operation on an entire array rather than manually processing one element at a time in Python.
@@ -14,7 +12,12 @@ result = []
 for value in values:
     result.append(value * 2)
 print(result)
-# [20, 40, 60, 80]
+```
+
+**Output:**
+
+```text
+[20, 40, 60, 80]
 ```
 
 NumPy version:
@@ -24,7 +27,12 @@ import numpy as np
 values = np.array([10, 20, 30, 40])
 result = values * 2
 print(result)
-# [20 40 60 80]
+```
+
+**Output:**
+
+```text
+[20 40 60 80]
 ```
 
 The NumPy expression is concise and the numerical loop is handled by optimized low-level code.
@@ -46,6 +54,13 @@ print(total)       # [ 200  250 1200]
 print(total.sum()) # 1650
 ```
 
+**Output:**
+
+```text
+[ 200  250 1200]
+1650
+```
+
 Each price is multiplied by the matching quantity. Then `sum()` adds all line totals.
 
 ## 4. Conditional vectorized operations with where
@@ -56,7 +71,12 @@ Each price is multiplied by the matching quantity. Then `sum()` adds all line to
 marks = np.array([35, 72, 28, 90])
 status = np.where(marks >= 40, "Pass", "Fail")
 print(status)
-# ['Fail' 'Pass' 'Fail' 'Pass']
+```
+
+**Output:**
+
+```text
+['Fail' 'Pass' 'Fail' 'Pass']
 ```
 
 It is useful when you want to create a new result array rather than modify the original.
@@ -97,6 +117,13 @@ print("Loop:", loop_time)
 print("NumPy:", numpy_time)
 ```
 
+**Output:**
+
+```text
+Loop: 0.20794226600003185
+NumPy: 0.0051793929999917054
+```
+
 This is a basic demonstration. For rigorous benchmarking, repeat tests, compare equivalent work, account for warm-up and avoid other heavy processes on the machine.
 
 ## 7. Memory is part of performance
@@ -115,12 +142,3 @@ Do not optimize prematurely. First write correct, readable code; then measure th
 - Comparing different amounts of work in a benchmark.
 - Creating many large temporary arrays without noticing memory use.
 - Replacing a clear loop with a complicated expression that is harder to maintain.
-
-## 9. Practice
-
-1. Multiply every value in an array by 3.
-2. Convert Celsius values to Fahrenheit in one expression.
-3. Use `np.where` to label values above 50 as High and the rest as Low.
-4. Compare a Python loop and NumPy operation on 10,000 and 1,000,000 values.
-
-**Checkpoint:** Explain vectorization in your own words and know when measurement is more useful than guessing.

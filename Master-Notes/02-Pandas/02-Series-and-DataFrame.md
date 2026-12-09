@@ -1,7 +1,5 @@
 # 02 — Series and DataFrame in Detail
 
-> **Goal:** Build Series and DataFrames from common Python objects, understand labels and inspect their structure.
-
 ## 1. Series: one labeled dimension
 
 A Series is a one-dimensional collection of values with an index.
@@ -11,6 +9,15 @@ import pandas as pd
 
 marks = pd.Series([80, 90, 75], index=["Asha", "Ravi", "Maya"])
 print(marks)
+```
+
+**Output:**
+
+```text
+Asha    80
+Ravi    90
+Maya    75
+dtype: int64
 ```
 
 Output:
@@ -30,14 +37,40 @@ From a list:
 pd.Series([10, 20, 30])
 ```
 
+**Output:**
+
+```text
+0    10
+1    20
+2    30
+dtype: int64
+```
+
 From a dictionary (keys become index labels):
 ```python
 pd.Series({"Math": 90, "Python": 85, "AI": 95})
 ```
 
+**Output:**
+
+```text
+Math      90
+Python    85
+AI        95
+dtype: int64
+```
+
 With a custom index:
 ```python
 pd.Series([10, 20], index=["first", "second"])
+```
+
+**Output:**
+
+```text
+first     10
+second    20
+dtype: int64
 ```
 
 ## 3. DataFrame: a table of labeled columns
@@ -49,6 +82,15 @@ students = pd.DataFrame({
     "Marks": [80, 90, 75]
 })
 print(students)
+```
+
+**Output:**
+
+```text
+   Name  Age  Marks
+0  Asha   19     80
+1  Ravi   20     90
+2  Maya   19     75
 ```
 
 Each column has its own name and dtype. A DataFrame can contain numerical, text, Boolean, date and other data types in different columns.
@@ -65,6 +107,15 @@ df = pd.DataFrame(records)
 print(df)
 ```
 
+**Output:**
+
+```text
+   Name  Marks
+0  Asha     80
+1  Ravi     90
+2  Maya     75
+```
+
 Each dictionary describes one row. If a key is absent in one record, Pandas fills that position with a missing value.
 
 ## 5. Understand index and columns
@@ -73,6 +124,16 @@ Each dictionary describes one row. If a key is absent in one record, Pandas fill
 print(df.index)
 print(df.columns)
 print(df.values)
+```
+
+**Output:**
+
+```text
+RangeIndex(start=0, stop=3, step=1)
+Index(['Name', 'Marks'], dtype='str')
+[['Asha' 80]
+ ['Ravi' 90]
+ ['Maya' 75]]
 ```
 
 - `index`: row labels.
@@ -89,6 +150,23 @@ df[["Marks"]]     # DataFrame
 df[["Name", "Marks"]]  # DataFrame with two columns
 ```
 
+**Output:**
+
+```text
+0    80
+1    90
+2    75
+Name: Marks, dtype: int64
+   Marks
+0     80
+1     90
+2     75
+   Name  Marks
+0  Asha     80
+1  Ravi     90
+2  Maya     75
+```
+
 The number of square brackets changes the output type:
 - one column label in one bracket -> Series,
 - a list of labels inside brackets -> DataFrame.
@@ -98,6 +176,16 @@ The number of square brackets changes the output type:
 ```python
 df = df.set_index("Name")
 print(df)
+```
+
+**Output:**
+
+```text
+      Marks
+Name       
+Asha     80
+Ravi     90
+Maya     75
 ```
 
 The Name column becomes the row index. By default, it is removed from the ordinary columns.
@@ -118,12 +206,28 @@ print(df.ndim)   # 2
 print(df.size)   # rows * columns
 ```
 
+**Output:**
+
+```text
+(3, 2)
+2
+6
+```
+
 A DataFrame with 5 rows and 3 columns has shape `(5, 3)` and 15 total cells.
 
 ## 9. Data types
 
 ```python
 print(df.dtypes)
+```
+
+**Output:**
+
+```text
+Name       str
+Marks    int64
+dtype: object
 ```
 
 A DataFrame does not have one universal dtype. Each column can have its own dtype. Use `astype()` to convert a column when the conversion is valid.
@@ -143,13 +247,3 @@ A copy is useful when you want to experiment without modifying the original Data
 - Forgetting that `set_index` returns a new DataFrame unless assigned or used with an in-place option.
 - Treating `values` as guaranteed to preserve every original column dtype.
 - Assuming an index must be unique.
-
-## 12. Practice
-
-1. Create a Series of five subject marks with subject names as index.
-2. Create a DataFrame from a dictionary of lists.
-3. Create the same table from a list of dictionaries.
-4. Select one column as a Series and as a DataFrame.
-5. Set a student ID column as the index and reset it.
-
-**Checkpoint:** You should be able to choose the correct structure for one column versus a full table.

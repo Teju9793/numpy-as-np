@@ -1,7 +1,5 @@
 # 02 — Matplotlib Fundamentals
 
-> **Goal:** Create a basic plot, understand the Figure and Axes objects, and customize labels, limits, grids and legends.
-
 ## 1. What is Matplotlib?
 
 Matplotlib is a Python plotting library used to create static, animated and interactive visualizations. Its `pyplot` interface provides convenient functions for common plotting tasks.
@@ -22,11 +20,7 @@ plt.plot(days, temperature)
 plt.show()
 ```
 
-**Visual output preview — example 2**
-
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch02-ex01.png)
 
 The x-values represent days and the y-values represent temperature. Matplotlib draws points and connects them with lines.
 
@@ -41,11 +35,7 @@ plt.grid(True)
 plt.show()
 ```
 
-**Visual output preview — example 3**
-
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch02-ex02.png)
 
 Labels tell the viewer what the axes mean. Always include units when they are relevant.
 
@@ -68,11 +58,7 @@ ax.legend()
 plt.show()
 ```
 
-**Visual output preview — example 4**
-
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch02-ex03.png)
 
 For larger projects, prefer the object-oriented style because each Axes can be customized independently.
 
@@ -94,11 +80,7 @@ ax.legend()
 plt.show()
 ```
 
-**Visual output preview — example 5**
-
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
+![Output](./outputs/ch02-ex04.png)
 
 Common options:
 - `color`: line color.
@@ -116,11 +98,12 @@ ax.set_ylim(20, 40)
 ax.set_xticks([1, 2, 3, 4, 5])
 ```
 
-**Visual output preview — example 6**
+**Output:**
 
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** This code customizes or saves the current line chart; the preview shows the resulting chart style.
+```text
+(1.0, 5.0)
+(20.0, 40.0)
+```
 
 Use limits carefully. A line chart may use a truncated scale for a specific reason, but make that choice clear. For bar charts, a zero baseline is usually important for honest comparison.
 
@@ -134,12 +117,6 @@ ax.plot(days, [25, 27, 28, 29, 30], label="City B")
 ax.legend()
 ```
 
-**Visual output preview — example 7**
-
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** Follow the line from left to right to see how the value changes across the ordered x-axis.
-
 A legend requires labels on the plotted series.
 
 ## 8. Save a figure
@@ -147,12 +124,6 @@ A legend requires labels on the plotted series.
 ```python
 fig.savefig("temperature.png", dpi=300, bbox_inches="tight")
 ```
-
-**Visual output preview — example 8**
-
-![line plot](./outputs/ch02-first-line.svg)
-
-**What to notice:** This code customizes or saves the current line chart; the preview shows the resulting chart style.
 
 - `dpi`: resolution.
 - `bbox_inches="tight"`: reduce unnecessary surrounding whitespace.
@@ -178,9 +149,3 @@ Both are valid. Learn the object-oriented style for control, and use pyplot for 
 - Creating a legend without labels.
 - Saving the wrong or empty figure after creating multiple figures.
 - Adding too many decorative elements that distract from the data.
-
-## 11. Practice
-
-Create a line plot of weekly study hours. Add a title, x/y labels, markers, grid, legend and save it as a high-resolution PNG.
-
-**Checkpoint:** You should be able to explain what `fig` and `ax` represent in `fig, ax = plt.subplots()`.

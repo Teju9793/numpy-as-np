@@ -1,7 +1,5 @@
 # 09 — Correlation and Heatmaps
 
-> **Goal:** Explore relationships between numerical variables using correlation coefficients and heatmaps, while understanding their limitations.
-
 ## 1. What is correlation?
 
 Correlation measures the strength and direction of association between two variables. A common measure is Pearson correlation, which focuses on a linear relationship.
@@ -27,6 +25,15 @@ df = pd.DataFrame({
 print(df.corr(numeric_only=True))
 ```
 
+**Output:**
+
+```text
+          Hours     Marks     Sleep
+Hours  1.000000  1.000000 -0.944911
+Marks  1.000000  1.000000 -0.944911
+Sleep -0.944911 -0.944911  1.000000
+```
+
 The result is a correlation matrix. The diagonal is 1 because each variable is perfectly correlated with itself.
 
 ## 3. Pearson, Spearman and Kendall
@@ -39,6 +46,23 @@ The result is a correlation matrix. The diagonal is 1 because each variable is p
 df.corr(method="pearson", numeric_only=True)
 df.corr(method="spearman", numeric_only=True)
 df.corr(method="kendall", numeric_only=True)
+```
+
+**Output:**
+
+```text
+          Hours     Marks     Sleep
+Hours  1.000000  1.000000 -0.944911
+Marks  1.000000  1.000000 -0.944911
+Sleep -0.944911 -0.944911  1.000000
+          Hours     Marks     Sleep
+Hours  1.000000  1.000000 -0.948683
+Marks  1.000000  1.000000 -0.948683
+Sleep -0.948683 -0.948683  1.000000
+          Hours     Marks     Sleep
+Hours  1.000000  1.000000 -0.894427
+Marks  1.000000  1.000000 -0.894427
+Sleep -0.894427 -0.894427  1.000000
 ```
 
 Choose the method based on the relationship and data, not just whichever produces the largest number.
@@ -55,11 +79,7 @@ plt.title("Correlation Heatmap")
 plt.show()
 ```
 
-**Visual output preview — example 3**
-
-![Example-specific chart preview](./outputs/ch09-correlation-heatmap.svg)
-
-**What to notice:** Notice how the colour intensity represents the value in each cell; read the annotations for exact values.
+![Output](./outputs/ch09-ex01.png)
 
 - `annot=True`: write values inside cells.
 - `vmin` and `vmax`: set color scale limits.
@@ -79,11 +99,7 @@ sns.heatmap(corr, mask=mask, annot=True, cmap="coolwarm", vmin=-1, vmax=1)
 plt.show()
 ```
 
-**Visual output preview — example 4**
-
-![Example-specific chart preview](./outputs/ch09-correlation-heatmap.svg)
-
-**What to notice:** Notice how the colour intensity represents the value in each cell; read the annotations for exact values.
+![Output](./outputs/ch09-ex02.png)
 
 The mask hides the upper triangle including the diagonal.
 
@@ -102,11 +118,7 @@ sns.scatterplot(data=df, x="Hours", y="Marks")
 plt.show()
 ```
 
-**Visual output preview — example 5**
-
-![Example-specific chart preview](./outputs/ch03-study-scatter.svg)
-
-**What to notice:** Each point represents an observation. Look for direction, clusters, unusual points and curved patterns.
+![Output](./outputs/ch09-ex03.png)
 
 A single extreme observation can create or hide an apparent linear pattern.
 
@@ -118,13 +130,3 @@ A single extreme observation can create or hide an apparent linear pattern.
 - Including ID columns in a correlation matrix without a reason.
 - Comparing heatmaps with different color scales.
 - Ignoring sample size and uncertainty.
-
-## 9. Practice
-
-1. Calculate a Pearson correlation matrix for numerical columns.
-2. Draw an annotated heatmap with a fixed -1 to +1 scale.
-3. Compare Pearson and Spearman correlation.
-4. Draw scatter plots for the strongest positive and negative pairs.
-5. Explain why correlation cannot establish causation.
-
-**Checkpoint:** A heatmap helps reveal patterns, but inspect the underlying scatter plots before making a conclusion.

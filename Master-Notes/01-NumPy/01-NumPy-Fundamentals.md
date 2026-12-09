@@ -1,7 +1,5 @@
 # 01 — NumPy Fundamentals: Understand Arrays Before Using Them
 
-> **Goal:** Understand what NumPy is, why arrays matter in data science, how an ndarray stores data, and how to inspect an array confidently.
-
 ## 1. Start with the problem
 
 Python already has lists. So why do data scientists use NumPy?
@@ -14,7 +12,12 @@ updated = []
 for mark in marks:
     updated.append(mark + 5)
 print(updated)
-# [65, 77, 86, 60]
+```
+
+**Output:**
+
+```text
+[65, 77, 86, 60]
 ```
 
 NumPy lets you express the same operation directly:
@@ -25,7 +28,12 @@ import numpy as np
 marks = np.array([60, 72, 81, 55])
 updated = marks + 5
 print(updated)
-# [65 77 86 60]
+```
+
+**Output:**
+
+```text
+[65 77 86 60]
 ```
 
 The second version is shorter, and NumPy performs the operation efficiently over the whole array. This style is called **vectorization**.
@@ -72,6 +80,14 @@ print(b)        # [1.  2.5 3. ]
 print(b.dtype)  # commonly float64
 ```
 
+**Output:**
+
+```text
+int64
+[1.  2.5 3. ]
+float64
+```
+
 Do not memorize a particular integer width from one computer: the exact default integer type can depend on the platform and NumPy build.
 
 ## 4. Create your first arrays
@@ -82,6 +98,14 @@ b = np.array([[1, 2], [3, 4]])
 
 print(a)
 print(b)
+```
+
+**Output:**
+
+```text
+[2 4 6 8]
+[[1 2]
+ [3 4]]
 ```
 
 Output:
@@ -105,6 +129,15 @@ print(data.ndim)   # 2
 print(data.shape)  # (2, 3)
 print(data.size)   # 6
 print(data.dtype)  # e.g. int64
+```
+
+**Output:**
+
+```text
+2
+(2, 3)
+6
+int64
 ```
 
 - **ndim:** number of dimensions (number of axes).
@@ -137,6 +170,13 @@ print(x.sum(axis=0))  # [5 7 9]  column totals
 print(x.sum(axis=1))  # [ 6 15]  row totals
 ```
 
+**Output:**
+
+```text
+[5 7 9]
+[ 6 15]
+```
+
 Trace it:
 - axis 0: (1+4=5), (2+5=7), (3+6=9).
 - axis 1: (1+2+3=6), (4+5+6=15).
@@ -156,6 +196,16 @@ print(a / b)   # [10. 10. 10.]
 print(a ** 2)  # [100 400 900]
 ```
 
+**Output:**
+
+```text
+[11 22 33]
+[ 9 18 27]
+[10 40 90]
+[10. 10. 10.]
+[100 400 900]
+```
+
 These operations are element-by-element. The first element of `a` combines with the first element of `b`, and so on. This is not matrix multiplication; matrix multiplication is covered later.
 
 Scalar operations apply to every element:
@@ -163,7 +213,12 @@ Scalar operations apply to every element:
 ```python
 temperature = np.array([21, 23, 25])
 print((temperature * 9 / 5) + 32)
-# [69.8 73.4 77. ]
+```
+
+**Output:**
+
+```text
+[69.8 73.4 77. ]
 ```
 
 ## 8. Why NumPy matters in data science and ML
@@ -194,12 +249,3 @@ For example, 100 students and 4 measured features gives `X.shape == (100, 4)`.
 - `ndim` = number of axes; `shape` = length of each axis; `size` = total elements; `dtype` = element type.
 - Vectorization applies operations to whole arrays without writing an explicit Python loop.
 - For a 2-D array, axis 0 is vertical (rows are combined); axis 1 is horizontal (columns are combined).
-
-## 11. Practice
-
-1. Create a 1-D array containing 5, 10, 15, 20. Print its `ndim`, `shape`, `size` and `dtype`.
-2. Create a 3-by-2 array. How many elements does it contain?
-3. For `[[2, 4], [6, 8], [10, 12]]`, calculate the result of `sum(axis=0)` and `sum(axis=1)` by hand before running the code.
-4. Convert Celsius values `[0, 20, 37]` to Fahrenheit using one vectorized expression.
-
-**Checkpoint:** If you can explain why a shape of `(3, 2)` has six values and trace both axis sums, you have the foundation needed for the next chapter.

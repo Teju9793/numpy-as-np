@@ -1,7 +1,5 @@
 # 11 — Random Numbers and Sampling
 
-> **Goal:** Generate repeatable random data, understand common distributions and select samples from a dataset.
-
 ## 1. Why random numbers in data science?
 
 Randomness is used to:
@@ -32,6 +30,12 @@ dice = rng.integers(1, 7, size=5)
 print(dice)
 ```
 
+**Output:**
+
+```text
+[1 5 4 3 3]
+```
+
 The low value 1 is included and high value 7 is excluded, so possible results are 1 through 6.
 
 - `low`: lower boundary, included.
@@ -46,6 +50,13 @@ For values from 0 through 9, use `rng.integers(0, 10, size=8)`.
 rng = np.random.default_rng(42)
 x = rng.random((2, 3))
 print(x)
+```
+
+**Output:**
+
+```text
+[[0.77395605 0.43887844 0.85859792]
+ [0.69736803 0.09417735 0.97562235]]
 ```
 
 Values are sampled from a uniform distribution on the interval [0, 1). Each interval of equal width has equal probability.
@@ -72,6 +83,12 @@ sample = rng.choice(students, size=3, replace=False)
 print(sample)
 ```
 
+**Output:**
+
+```text
+['Sara' 'Asha' 'John']
+```
+
 - `size`: number of selections.
 - `replace=True`: an item may be selected more than once.
 - `replace=False`: selections are without replacement.
@@ -90,6 +107,14 @@ print(x)  # original remains unchanged
 
 rng.shuffle(x)
 print(x)  # x is modified in place
+```
+
+**Output:**
+
+```text
+[5 3 4 2 1]
+[1 2 3 4 5]
+[4 1 2 3 5]
 ```
 
 - `permutation`: returns a shuffled copy (for an array input).
@@ -136,13 +161,3 @@ This creates an 80/20 split for illustration. In real ML work, split features an
 - Expecting `shuffle` to return a shuffled copy; it modifies in place.
 - Sampling without replacement more items than exist.
 - Assuming a small random sample will match the population percentages exactly.
-
-## 11. Practice
-
-1. Generate 10 integers from 1 to 6 with a fixed seed.
-2. Generate a 3-by-4 array of uniform random values.
-3. Generate 1,000 normal values with mean 50 and standard deviation 10.
-4. Select 5 unique values from an array of 20.
-5. Shuffle indexes and split them into 80% and 20%.
-
-**Checkpoint:** Explain why a seed helps reproducibility and the difference between sampling with and without replacement.

@@ -1,7 +1,5 @@
 # 04 — Indexing, Slicing and Filtering
 
-> **Goal:** Select values precisely from 1-D and 2-D arrays, filter using conditions, and understand when selections share memory.
-
 ## 1. Indexing starts at zero
 
 ```python
@@ -10,6 +8,14 @@ a = np.array([10, 20, 30, 40, 50])
 print(a[0])   # 10
 print(a[2])   # 30
 print(a[-1])  # 50
+```
+
+**Output:**
+
+```text
+10
+30
+50
 ```
 
 The first element has index 0. Negative indexes count backward from the end.
@@ -30,6 +36,16 @@ print(a[::2])   # [10 30 50]
 print(a[::-1])  # [60 50 40 30 20 10]
 ```
 
+**Output:**
+
+```text
+[20 30 40]
+[10 20 30]
+[40 50 60]
+[10 30 50]
+[60 50 40 30 20 10]
+```
+
 For `a[1:4]`, select indexes 1, 2 and 3. Stop before index 4.
 
 ## 3. Indexing a 2-D array
@@ -42,6 +58,13 @@ print(m[1, 2])  # 60: row 1, column 2
 print(m[2, 0])  # 70
 ```
 
+**Output:**
+
+```text
+60
+70
+```
+
 Use `m[row, column]`. Remember that both row and column indexes start at zero.
 
 ## 4. Select rows, columns and blocks
@@ -50,8 +73,15 @@ Use `m[row, column]`. Remember that both row and column indexes start at zero.
 print(m[1, :])     # second row: [40 50 60]
 print(m[:, 1])     # second column: [20 50 80]
 print(m[0:2, 1:3])
-# [[20 30]
-#  [50 60]]
+```
+
+**Output:**
+
+```text
+[40 50 60]
+[20 50 80]
+[[20 30]
+ [50 60]]
 ```
 
 The colon by itself means “take all values along this axis.” In `m[:, 1]`, take every row and only column 1.
@@ -64,9 +94,14 @@ A comparison creates a Boolean mask:
 marks = np.array([35, 72, 48, 90, 61])
 mask = marks >= 40
 print(mask)
-# [False  True  True  True  True]
 print(marks[mask])
-# [72 48 90 61]
+```
+
+**Output:**
+
+```text
+[False  True  True  True  True]
+[72 48 90 61]
 ```
 
 You can write `marks[marks >= 40]` directly. This is useful for filtering out-of-range measurements, selecting customers or finding students who passed.
@@ -78,9 +113,14 @@ Use `&` for AND, `|` for OR, and `~` for NOT. Put each comparison in parentheses
 ```python
 marks = np.array([35, 72, 48, 90, 61])
 print(marks[(marks >= 40) & (marks < 75)])
-# [72 48 61]
 print(marks[(marks < 40) | (marks >= 90)])
-# [35 90]
+```
+
+**Output:**
+
+```text
+[72 48 61]
+[35 90]
 ```
 
 Do not use Python's `and` and `or` between arrays: an array has multiple truth values.
@@ -92,7 +132,12 @@ Pass a list or array of integer indexes:
 ```python
 a = np.array([100, 200, 300, 400, 500])
 print(a[[0, 2, 4]])
-# [100 300 500]
+```
+
+**Output:**
+
+```text
+[100 300 500]
 ```
 
 Fancy indexing selects the exact positions you list. Unlike basic slicing, it returns a copy.
@@ -108,6 +153,12 @@ part[0] = 999
 print(a)  # [ 10 999  30  40]
 ```
 
+**Output:**
+
+```text
+[ 10 999  30  40]
+```
+
 Use `.copy()` when you need independent data:
 
 ```python
@@ -118,6 +169,13 @@ print(a)     # [10 20 30 40]
 print(part)  # [999  30]
 ```
 
+**Output:**
+
+```text
+[10 20 30 40]
+[999  30]
+```
+
 Basic slicing generally returns views; integer-array and Boolean indexing return copies. Use `.copy()` explicitly when ownership matters.
 
 ## 9. Conditional assignment
@@ -126,7 +184,12 @@ Basic slicing generally returns views; integer-array and Boolean indexing return
 marks = np.array([35, 72, 48, 90])
 marks[marks < 40] = 40
 print(marks)
-# [40 72 48 90]
+```
+
+**Output:**
+
+```text
+[40 72 48 90]
 ```
 
 This replaces every value selected by the condition. It is often simpler than writing a loop.
@@ -139,6 +202,13 @@ print(m[:, 1].shape)    # (3,)
 print(m[:, 1:2].shape)  # (3, 1)
 ```
 
+**Output:**
+
+```text
+(3,)
+(3, 1)
+```
+
 The first expression returns a 1-D array. The second preserves a 2-D column. This difference often matters when passing data to machine-learning libraries.
 
 ## 11. Common mistakes
@@ -149,11 +219,3 @@ The first expression returns a 1-D array. The second preserves a 2-D column. Thi
 - Forgetting parentheses around comparisons.
 - Changing a view and unintentionally changing the original array.
 - Assuming a selected column is always 2-D.
-
-## 12. Practice
-
-For `a = np.array([5, 10, 15, 20, 25, 30])`, select 15, the first four values, every second value, the reversed array and values greater than 15.
-
-For `m = np.arange(1, 13).reshape(3, 4)`, select the last column, first two rows, middle two columns and all values greater than 6.
-
-**Checkpoint:** Trace the selected indexes before running the expression. This is the fastest way to become confident with slicing.
